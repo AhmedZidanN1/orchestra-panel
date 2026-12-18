@@ -167,10 +167,8 @@ function laneCard(name,key,info){
 function renderView(){
  const it=S.items.find(x=>x.id===S.sel);
  if(!it){ $('#view').innerHTML=''; return }
- const isCycle = /2090|فيلم|بريف|قصة|شوت|لقطة/i.test(it.text) || S.items.length<=1;
- const L=CYCLE.lanes;
  let ql={}; try{ ql=JSON.parse(it.lanes||'{}') }catch(e){}
- const laneInfo=k=>{ const x=ql[k]; if(!x) return isCycle?L[k]:null;
+ const laneInfo=k=>{ const x=ql[k]; if(!x) return null;
    const st = x.s==='done' ? (x.review==='fail'?'fail':'pass') : (x.s==='failed'?'fail':'run');
    const clean=(x.note||x.error||'').replace(/\u001b\[[0-9;]*m/g,'').replace(/\s+/g,' ').trim().slice(0,240);
    return {s:st, t:(x.s==='done'?'خلص':(x.s==='failed'?'فشل':'شغال')), n:clean, url:(x.url||''), r:(x.refs_used||0), rt:(ql.refs&&ql.refs.n)||0} };
@@ -184,11 +182,7 @@ function renderView(){
  +'<h2 class="sec">الـlanes على الطلب ده</h2><div class="grid">'
  + LANES.map(([n,k])=>laneCard(n,k,laneInfo(k))).join('')
  +'</div>'
- +(isCycle?'<h2 class="sec">آخر دورة حقيقية · '+esc(CYCLE.id)+'</h2><div class="grid">'
-  +'<div class="card"><h2 style="margin:0 0 6px;font-size:13px;color:var(--teal)">المراجع</h2><div class="big fail">رفض لـChatGPT</div><ul><li>Gemini: قبول كامل · 12 لقطة</li><li>ChatGPT: رفض 4 لقطات (centered في 4 و6 و8 و9)</li></ul><p class="note">نفس البريف، 12 لقطة لكل موديل، والمراجع بيقارن نص اللقطات وكمان ملف الفيديو نفسه.</p></div>'
-  +'<div class="card"><h2 style="margin:0 0 6px;font-size:13px;color:var(--teal)">أفضل نتيجة</h2><div class="big pass">Gemini</div><p class="note">الوحيد اللي عدّى بوابة المراجع من غير مخالفات على البريف ده.</p></div>'
-  +'<div class="card wide"><h2 style="margin:0 0 10px;font-size:13px;color:var(--teal)">فيديو فعلي · Flow</h2><div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))"><video controls preload="metadata" poster="flow_poster5.jpg" src="flow_shot1_5s.mp4"></video><div><div class="big pass">قبول · 4.998 ث</div><p class="note">1280×720 · 48 fps · h264 · صوت aac stereo</p><ul><li>توليد حقيقي على Flow، ثم retime بصري (minterpolate) من 4.032 لـ4.998 ث من غير أي وحدات جديدة</li><li>اتفحصت فريمات عند 1.0 و4.4 ث: مفيش تشويه واضح</li><li>المدة جوه نافذة البريف 5-8 ث</li></ul></div></div></div>'
-  +'</div>':'');
+ ;
 }
 async function submit(){
  const text=$('#inp').value.trim();
