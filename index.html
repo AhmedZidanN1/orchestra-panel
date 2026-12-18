@@ -170,7 +170,7 @@ function renderView(){
    return {s:st, t:(x.s==='done'?'خلص':(x.s==='failed'?'فشل':'شغال')), n:clean} };
  $('#view').innerHTML=
  '<div class="reqhead"><div class="txt"><h1>'+esc(it.text)+'</h1><div class="meta"><span>'+esc(it.id)+'</span><span>'+esc(fmt(it.ts))+'</span><span class="tag q">'+esc(it.status||'queued')+'</span>'+(it.verdict?'<span class="tag done">'+esc(it.verdict)+'</span>':'')+(it.best?'<span class="tag done">أفضل: '+esc(it.best)+'</span>':'')+'</div></div></div>'
- +(it.best?'<div class="card wide" style="margin-bottom:12px;border-color:#2b4a46"><h2 style="margin:0 0 6px;font-size:13px;color:var(--teal)">النتيجة الأفضل</h2><div class="big pass">'+esc(it.best)+'</div><p class="note">'+esc(it.verdict||'')+'</p></div>':'') +'<h2 class="sec">الـlanes على الطلب ده</h2><div class="grid">'
+ +(it.best?'<div class="card wide" style="margin-bottom:12px;border-color:#2b4a46"><h2 style="margin:0 0 6px;font-size:13px;color:var(--teal)">النتيجة الأفضل</h2><div class="big '+(ql[it.best]&&ql[it.best].review!=='pass'?'fail':'pass')+'">'+esc(it.best)+(ql[it.best]&&ql[it.best].review!=='pass'?' ⚠':'')+'</div><p class="note">'+esc(it.verdict||'')+'</p><p class="note" style="color:var(--dim)">آخر تحديث للصف: '+esc(fmt(it.updated||it.ts))+'</p></div>':'') +'<h2 class="sec">الـlanes على الطلب ده</h2><div class="grid">'
  + LANES.map(([n,k])=>laneCard(n,k,laneInfo(k))).join('')
  +'</div>'
  +(isCycle?'<h2 class="sec">آخر دورة حقيقية · '+esc(CYCLE.id)+'</h2><div class="grid">'
