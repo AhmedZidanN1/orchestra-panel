@@ -161,7 +161,8 @@ function laneCard(name,key,info){
  const dot=s==='pass'?'on':(s==='fail'?'warn':(s==='run'?'wait':''));
  const stc=s==='pass'?'pass':(s==='fail'?'fail':'w8');
  const vid=(info&&info.url&&/\.mp4/.test(info.url))?'<video controls preload="metadata" src="'+esc(info.url)+'" style="margin-top:10px"></video>':'';
- return '<div class="card'+(vid?' wide':'')+'"><div class="lane-h"><i class="dot '+dot+'"></i><b>'+esc(name)+'</b><span class="st '+stc+'">'+esc(t)+'</span></div><p class="note">'+esc(n)+'</p>'+vid+'</div>';
+ const rb=(info&&info.rt)?(info.r?'<span class="tag done">'+info.r+' ريفرنس</span>':'<span class="tag err">من غير ريفرنس</span>'):'';
+ return '<div class="card'+(vid?' wide':'')+'"><div class="lane-h"><i class="dot '+dot+'"></i><b>'+esc(name)+'</b><span class="st '+stc+'">'+esc(t)+'</span>'+rb+'</div><p class="note">'+esc(n)+'</p>'+vid+'</div>';
 }
 function renderView(){
  const it=S.items.find(x=>x.id===S.sel);
@@ -172,7 +173,7 @@ function renderView(){
  const laneInfo=k=>{ const x=ql[k]; if(!x) return isCycle?L[k]:null;
    const st = x.s==='done' ? (x.review==='fail'?'fail':'pass') : (x.s==='failed'?'fail':'run');
    const clean=(x.note||x.error||'').replace(/\u001b\[[0-9;]*m/g,'').replace(/\s+/g,' ').trim().slice(0,240);
-   return {s:st, t:(x.s==='done'?'خلص':(x.s==='failed'?'فشل':'شغال')), n:clean, url:(x.url||'')} };
+   return {s:st, t:(x.s==='done'?'خلص':(x.s==='failed'?'فشل':'شغال')), n:clean, url:(x.url||''), r:(x.refs_used||0), rt:(ql.refs&&ql.refs.n)||0} };
  $('#view').innerHTML=
  '<div class="reqhead"><div class="txt"><h1>'+esc(it.text)+'</h1><div class="meta"><span>'+esc(it.id)+'</span><span>'+esc(fmt(it.ts))+'</span><span class="tag q">'+esc(it.status||'queued')+'</span>'+(it.verdict?'<span class="tag done">'+esc(it.verdict)+'</span>':'')+(it.best?'<span class="tag done">أفضل: '+esc(it.best)+'</span>':'')+'</div></div></div>'
  +(it.best?'<div class="card wide" style="margin-bottom:12px;border-color:#2b4a46"><h2 style="margin:0 0 6px;font-size:13px;color:var(--teal)">النتيجة الأفضل</h2><div class="big '+(ql[it.best]&&ql[it.best].review!=='pass'?'fail':'pass')+'">'+esc(it.best)+(ql[it.best]&&ql[it.best].review!=='pass'?' ⚠':'')+'</div><p class="note">'+esc(it.verdict||'')+'</p><p class="note" style="color:var(--dim)">آخر تحديث للصف: '+esc(fmt(it.updated||it.ts))+'</p></div>':'') +(function(){const r=ql.refs; if(!r||!r.urls||!r.urls.length) return '';
