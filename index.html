@@ -134,7 +134,7 @@ const fmt=t=>{try{return new Date(t).toLocaleString('ar-EG',{month:'short',day:'
 function setConn(mode,txt){const p=$('#conn');p.querySelector('.pdot').className='pdot '+mode;p.querySelector('span').textContent=txt}
 async function load(){
  try{
-  const r=await fetch(API+'?limit=40',{cache:'no-store'});
+  const r=await fetch(API+'?limit=40&t='+Date.now(),{cache:'no-store'});
   if(!r.ok) throw new Error('HTTP '+r.status);
   const d=await r.json();
   S.items=(d.items||[]).slice().reverse();
@@ -189,7 +189,7 @@ async function submit(){
   let found=null;
   for(let i=0;i<12&&!found;i++){
    await new Promise(r=>setTimeout(r,1400));
-   const r=await fetch(API+'?limit=40',{cache:'no-store'});
+   const r=await fetch(API+'?limit=40&t='+Date.now(),{cache:'no-store'});
    const d=await r.json();
    S.items=(d.items||[]).slice().reverse();
    found=S.items.find(x=>String(x.text).trim()===text);
