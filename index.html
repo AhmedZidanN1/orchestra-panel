@@ -163,10 +163,14 @@ function renderView(){
  if(!it){ $('#view').innerHTML=''; return }
  const isCycle = /2090|فيلم|بريف|قصة|شوت|لقطة/i.test(it.text) || S.items.length<=1;
  const L=CYCLE.lanes;
+ let ql={}; try{ ql=JSON.parse(it.lanes||'{}') }catch(e){}
+ const laneInfo=k=>{ const x=ql[k]; if(!x) return isCycle?L[k]:null;
+   const st = x.s==='done' ? (x.review==='fail'?'fail':'pass') : (x.s==='failed'?'fail':'run');
+   return {s:st, t:(x.s==='done'?'خلص':(x.s==='failed'?'فشل':'شغال')), n:(x.note||x.error||'')} };
  $('#view').innerHTML=
- '<div class="reqhead"><div class="txt"><h1>'+esc(it.text)+'</h1><div class="meta"><span>'+esc(it.id)+'</span><span>'+esc(fmt(it.ts))+'</span><span class="tag q">'+esc(it.status||'queued')+'</span></div></div></div>'
+ '<div class="reqhead"><div class="txt"><h1>'+esc(it.text)+'</h1><div class="meta"><span>'+esc(it.id)+'</span><span>'+esc(fmt(it.ts))+'</span><span class="tag q">'+esc(it.status||'queued')+'</span>'+(it.verdict?'<span class="tag done">'+esc(it.verdict)+'</span>':'')+(it.best?'<span class="tag done">أفضل: '+esc(it.best)+'</span>':'')+'</div></div></div>'
  +'<h2 class="sec">الـlanes على الطلب ده</h2><div class="grid">'
- + LANES.map(([n,k])=>laneCard(n,k,isCycle?L[k]:null)).join('')
+ + LANES.map(([n,k])=>laneCard(n,k,laneInfo(k))).join('')
  +'</div>'
  +(isCycle?'<h2 class="sec">آخر دورة حقيقية · '+esc(CYCLE.id)+'</h2><div class="grid">'
   +'<div class="card"><h2 style="margin:0 0 6px;font-size:13px;color:var(--teal)">المراجع</h2><div class="big fail">رفض لـChatGPT</div><ul><li>Gemini: قبول كامل · 12 لقطة</li><li>ChatGPT: رفض 4 لقطات (centered في 4 و6 و8 و9)</li></ul><p class="note">نفس البريف، 12 لقطة لكل موديل، والمراجع بيقارن نص اللقطات وكمان ملف الفيديو نفسه.</p></div>'
