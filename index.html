@@ -82,6 +82,9 @@ footer{color:var(--dim);font-size:11.5px;padding:30px 26px 40px;grid-column:2}
  main{grid-column:1;padding:16px 14px 60px}
  footer{grid-column:1;padding:20px 14px 40px}
 }
+.strip{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px}
+.strip a{flex:0 0 auto}
+.strip img{height:132px;border-radius:10px;border:1px solid #24303a;display:block}
 </style>
 <header>
  <div class="brand"><div class="logo">◈</div>Orchestra<span>·</span>استوديو</div>
@@ -171,7 +174,12 @@ function renderView(){
    return {s:st, t:(x.s==='done'?'خلص':(x.s==='failed'?'فشل':'شغال')), n:clean, url:(x.url||'')} };
  $('#view').innerHTML=
  '<div class="reqhead"><div class="txt"><h1>'+esc(it.text)+'</h1><div class="meta"><span>'+esc(it.id)+'</span><span>'+esc(fmt(it.ts))+'</span><span class="tag q">'+esc(it.status||'queued')+'</span>'+(it.verdict?'<span class="tag done">'+esc(it.verdict)+'</span>':'')+(it.best?'<span class="tag done">أفضل: '+esc(it.best)+'</span>':'')+'</div></div></div>'
- +(it.best?'<div class="card wide" style="margin-bottom:12px;border-color:#2b4a46"><h2 style="margin:0 0 6px;font-size:13px;color:var(--teal)">النتيجة الأفضل</h2><div class="big '+(ql[it.best]&&ql[it.best].review!=='pass'?'fail':'pass')+'">'+esc(it.best)+(ql[it.best]&&ql[it.best].review!=='pass'?' ⚠':'')+'</div><p class="note">'+esc(it.verdict||'')+'</p><p class="note" style="color:var(--dim)">آخر تحديث للصف: '+esc(fmt(it.updated||it.ts))+'</p></div>':'') +'<h2 class="sec">الـlanes على الطلب ده</h2><div class="grid">'
+ +(it.best?'<div class="card wide" style="margin-bottom:12px;border-color:#2b4a46"><h2 style="margin:0 0 6px;font-size:13px;color:var(--teal)">النتيجة الأفضل</h2><div class="big '+(ql[it.best]&&ql[it.best].review!=='pass'?'fail':'pass')+'">'+esc(it.best)+(ql[it.best]&&ql[it.best].review!=='pass'?' ⚠':'')+'</div><p class="note">'+esc(it.verdict||'')+'</p><p class="note" style="color:var(--dim)">آخر تحديث للصف: '+esc(fmt(it.updated||it.ts))+'</p></div>':'') +(function(){const r=ql.refs; if(!r||!r.urls||!r.urls.length) return '';
+  const L2=r.links||[];
+  return '<h2 class="sec">الريفرنس · '+esc(r.n||r.urls.length)+' من '+esc(r.src||'')+'</h2><div class="strip">'
+   + r.urls.map((u,i)=>'<a href="'+esc(L2.length?L2[Math.min(i,L2.length-1)]:u)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+esc(u)+'" alt="ref"></a>').join('')
+   + '</div><p class="note" style="color:var(--dim)">'+esc(r.note||'')+'</p>';})()
+ +'<h2 class="sec">الـlanes على الطلب ده</h2><div class="grid">'
  + LANES.map(([n,k])=>laneCard(n,k,laneInfo(k))).join('')
  +'</div>'
  +(isCycle?'<h2 class="sec">آخر دورة حقيقية · '+esc(CYCLE.id)+'</h2><div class="grid">'
