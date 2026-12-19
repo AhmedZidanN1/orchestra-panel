@@ -266,8 +266,41 @@ function renderReq(id){
  +'<h2 class="sec">اللاينز على الطلب ده</h2><div class="grid">'+LANES.map(([k,l])=>laneCard(k,l,L,it)).join('')+'</div>'
  +'<footer>'+(S.last?'آخر تحديث '+fmt(S.last):'')+' · بيتحدث تلقائي كل ١٥ ثانية</footer>';
 }
+const CATALOG={
+ agents:[
+  {k:'flow',n:'Flow (Veo)',spec:'فيديو — لقطة واحدة',ex:'جلسة متصفح',st:'ok',proof:'req-efde0f1b-63d',note:'الرصيد ١٤ وحدة، والكليب ١٢. أطول لقطة حقيقية اتعملت: ٤.٠٣ ث.'},
+  {k:'grok',n:'Grok',spec:'نص + فيديو (Imagine)',ex:'جلسة متصفح',st:'ok',proof:'req-efde0f1b-63d',note:'مسجّل دخول. بيرجّع High Demand أحيانًا فبيعيد المحاولة مرة.'},
+  {k:'claude',n:'Claude',spec:'نص + خطط لقطات JSON',ex:'جلسة متصفح',st:'ok',proof:'req-efde0f1b-63d',note:'مسجّل دخول على ahmedzidaann5.'},
+  {k:'gemini',n:'Gemini',spec:'نص + تحليل صور',ex:'جلسة متصفح',st:'ok',proof:'req-efde0f1b-63d',note:'مسجّل دخول.'},
+  {k:'chatgpt',n:'ChatGPT',spec:'نص',ex:'جلسة متصفح (config-c)',st:'ok',proof:'req-efde0f1b-63d',note:'config-h مش مسجّل، بنستخدم config-c.'},
+  {k:'instinct',n:'Instinct',spec:'تنسيق وتوزيع الطلبات',ex:'جسر رسائل لـmain',st:'ok',proof:'',note:'أي طلب فيه خانة Instinct بيتبعت لـmain وردّه بيرجع في نفس الكارت.'},
+  {k:'studio',n:'Studio (Kiln)',spec:'توليد موشن/فيديو',ex:'جسر API',st:'down',proof:'',note:'الجسر بيرد 401 this studio is private على كل المسارات. متوقف لحد ما يتفتح.'},
+  {k:'manus',n:'Manus',spec:'وكيل عام',ex:'جلسة متصفح',st:'down',proof:'',note:'الحساب موقوف (مخالفة شروط استخدام) — استئناف ٣-٥ أيام عمل.'},
+  {k:'opencode',n:'OpenCode',spec:'كود/تيرمنال',ex:'تطبيق محلي',st:'na',proof:'',note:'مفيش نسخة ويب ولا API — مش قابل للتوصيل بالبانل.'},
+  {k:'hermes',n:'Hermes',spec:'موبايل/ديسكتوب',ex:'تطبيق',st:'na',proof:'',note:'مفيش نسخة ويب.'},
+  {k:'antigravity',n:'Antigravity',spec:'تطبيق سطح مكتب',ex:'تطبيق',st:'na',proof:'',note:'مفيش نسخة ويب.'}
+ ],
+ providers:[
+  {cap:'فيديو',p:'Flow / Veo',lane:'flow',st:'ok',note:'لقطة واحدة · رصيد محدود'},
+  {cap:'فيديو',p:'Grok Imagine',lane:'grok',st:'ok',note:''},
+  {cap:'فيديو',p:'Kiln Studio',lane:'studio',st:'down',note:'جسر مقفول'},
+  {cap:'فيديو',p:'Manus Video',lane:'manus',st:'down',note:'حساب موقوف'},
+  {cap:'نص',p:'Claude',lane:'claude',st:'ok',note:''},
+  {cap:'نص',p:'Gemini',lane:'gemini',st:'ok',note:''},
+  {cap:'نص',p:'ChatGPT',lane:'chatgpt',st:'ok',note:''},
+  {cap:'نص',p:'Grok',lane:'grok',st:'ok',note:''},
+  {cap:'صورة',p:'Gemini (image)',lane:'gemini',st:'unv',note:'لسه ما اتجربش من البانل'},
+  {cap:'صورة',p:'Kiln Studio',lane:'studio',st:'down',note:'جسر مقفول'},
+  {cap:'صوت / موسيقى',p:'—',lane:'',st:'none',note:'مفيش مزود صوت متوصل'},
+  {cap:'3D',p:'—',lane:'',st:'none',note:'مفيش مزود 3D متوصل'}
+ ],
+ chains:[['فيديو',['flow','grok','studio','manus']],['نص',['claude','gemini','chatgpt','grok']],['صورة',['gemini','grok','studio']],['صوت',[]],['3D',[]]]
+};
+const STC={ok:['pass','متوصل'],down:['fail','واقف'],na:['none','مفيش سطح تشغيل'],unv:['wait','غير متحقق'],none:['none','مفيش مزود']};
 function renderLanes(){
  if(!S.loaded){$('#app').innerHTML='<div class="empty">جارٍ التحميل…</div>';return}
+ const live={};
+ S.items.forEach(it=>{const L=parseLanes(it);LANES.forEach(([k])=>{if(L[k]&&!live[k])live[k]={x:L[k],it}})});
  const rows=LANES.map(([k,l])=>{
   let p=0,f=0,tot=0,last=null,lastIt=null;
   S.items.forEach(it=>{const x=parseLanes(it)[k];if(!x)return;tot++;const s=laneState(x);if(s.k==='pass')p++;if(s.k==='fail')f++;if(!last){last=x;lastIt=it}});
@@ -276,7 +309,16 @@ function renderLanes(){
    +(last?'<div class="note" style="margin-top:0">آخر نتيجة على <a href="#/req/'+encodeURIComponent(lastIt.id)+'">'+esc(clean(lastIt.text).slice(0,60))+'</a></div>'+(s.why?'<div class="why">'+esc(s.why)+'</div>':'')+(last.note&&!s.why?'<p class="note">'+esc(clean(last.note).slice(0,200))+(clean(last.note).length>200?'…':'')+'</p>':''):'<div class="why wait">ما اشتغلش على أي طلب لسه.</div>')
    +'</div><span class="tag '+(last?s.kind:'none')+'">'+(last?esc(s.t):'—')+'</span></div>';
  }).join('');
- $('#app').innerHTML='<h1 class="page">اللاينز</h1><p class="sub">حالة كل لاين وآخر نتيجة ليه. اللي محتاج رصيد أو توثيق بيظهر هنا بسببه بالحرف.</p>'+errBox()+'<div class="card pad0">'+rows+'</div>';
+ const ag=CATALOG.agents.map(a=>{const c=STC[a.st];const pr=a.proof?'<a href="#/req/'+encodeURIComponent(a.proof)+'">إثبات</a>':'';
+  return '<div class="lanerow"><div class="n">'+esc(a.n)+'<small>'+esc(a.spec)+'</small></div><div><div class="note" style="margin-top:0">'+esc(a.ex)+' · <span class="tag '+c[0]+'">'+c[1]+'</span> '+pr+'</div>'+(a.note?'<p class="note" style="color:var(--dim)">'+esc(a.note)+'</p>':'')+'</div><span class="tag '+c[0]+'">'+c[1]+'</span></div>'}).join('');
+ const pv=CATALOG.providers.map(p=>{const c=STC[p.st];
+  return '<div class="lanerow"><div class="n">'+esc(p.cap)+'<small>'+esc(p.p)+'</small></div><div>'+(p.note?'<p class="note" style="margin-top:0;color:var(--dim)">'+esc(p.note)+'</p>':'')+(p.lane?'<p class="note" style="margin-top:0;color:var(--dim)">اللاين: '+esc(p.lane)+'</p>':'')+'</div><span class="tag '+c[0]+'">'+c[1]+'</span></div>'}).join('');
+ const ch=CATALOG.chains.map(([cap,arr])=>'<div class="lanerow"><div class="n">'+esc(cap)+'</div><div class="note" style="margin-top:0">'+(arr.length?arr.map((k,i)=>(i?'<span style="color:var(--dim)"> → </span>':'')+'<b>'+esc(k)+'</b>').join(''):'<span style="color:var(--dim)">مفيش مزود — الطلب بيرجع failed بالسبب</span>')+'</div><span class="tag '+(arr.length?'wait':'none')+'">'+(arr.length?'failover':'—')+'</span></div>').join('');
+ $('#app').innerHTML='<h1 class="page">اللاينز والمزودين</h1><p class="sub">الوكيل، اختصاصه، وسيلة تنفيذه، وحالته الحقيقية. اللي مكتوب "متوصل" ليه نتيجة حقيقية في طلب — مش وعد.</p>'+errBox()
+ +'<h2 class="sec">الوكلاء ('+CATALOG.agents.length+')</h2><div class="card pad0">'+ag+'</div>'
+ +'<h2 class="sec">المزودين حسب النوع</h2><div class="card pad0">'+pv+'</div>'
+ +'<h2 class="sec">سلاسل الـfailover</h2><div class="card pad0">'+ch+'</div>'
+ +'<h2 class="sec">حالة اللاينز من الطابور</h2><div class="card pad0">'+rows+'</div>';
 }
 function renderNew(){
  $('#app').innerHTML='<h1 class="page">طلب جديد</h1><p class="sub">اكتب الطلب مرة واحدة، والأوركسترا بتوزعه على كل اللاينز وترجع النتيجة في صفحة الطلب.</p>'
