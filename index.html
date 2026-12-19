@@ -230,7 +230,7 @@ function laneCard(k,label,L,it){
  if(k==='instinct') return instinctCard(label,x,s);
  const kv=[];
  if(x){ if(x.shots!=null&&x.shots!=='') kv.push(x.shots+' لقطة'); if(x.dur) kv.push(x.dur+' ث'); if(x.dims) kv.push(esc(x.dims)); if(x.engine) kv.push(esc(x.engine)); }
- const refs=x&&x.refs_used?'<span class="tag pass">'+esc(x.refs_used)+' ريفرنس</span>':(x&&x.s==='done'?'<span class="tag none">من غير ريفرنس</span>':'');
+ const refs=x&&x.refs_used?'<span class="tag pass">'+esc(x.refs_used)+' ريفرنس</span>':(x&&x.s==='done'&&(x.url||x.images)?'<span class="tag none">من غير ريفرنس</span>':'');
  const hasVid=x&&x.url&&isVid(x.url);
  return '<div class="card'+(hasVid?' wide':'')+'"><div class="lane-h"><b>'+esc(label)+'</b><div class="sp">'+refs+'<span class="tag '+s.kind+'">'+esc(s.t)+'</span></div></div>'
   +(x?noteHtml(x,s):'')
@@ -268,7 +268,7 @@ function renderReq(id){
 }
 const CATALOG={
  agents:[
-  {k:'flow',n:'Flow (Veo)',spec:'فيديو — لقطة واحدة',ex:'جلسة متصفح',st:'ok',proof:'req-efde0f1b-63d',note:'الرصيد ١٤ وحدة، والكليب ١٢. أطول لقطة حقيقية اتعملت: ٤.٠٣ ث.'},
+  {k:'flow',n:'Flow (Veo)',spec:'فيديو — لقطة واحدة',ex:'جلسة متصفح',st:'ok',proof:'req-efde0f1b-63d',note:'رصيد ٢ كريدت بس. فيديو ٨ ث = ٢٤ كريدت. التجديد ١٧:٣٣ EET. أطول لقطة حقيقية اتعملت قبل كده: ٤.٠٣ ث.'},
   {k:'grok',n:'Grok',spec:'نص + فيديو (Imagine)',ex:'جلسة متصفح',st:'ok',proof:'req-efde0f1b-63d',note:'مسجّل دخول. بيرجّع High Demand أحيانًا فبيعيد المحاولة مرة.'},
   {k:'claude',n:'Claude',spec:'نص + خطط لقطات JSON',ex:'جلسة متصفح',st:'ok',proof:'req-efde0f1b-63d',note:'مسجّل دخول على ahmedzidaann5.'},
   {k:'gemini',n:'Gemini',spec:'نص + تحليل صور',ex:'جلسة متصفح',st:'ok',proof:'req-efde0f1b-63d',note:'مسجّل دخول.'},
@@ -281,7 +281,7 @@ const CATALOG={
   {k:'antigravity',n:'Antigravity',spec:'تطبيق سطح مكتب',ex:'تطبيق',st:'na',proof:'',note:'مفيش نسخة ويب.'}
  ],
  providers:[
-  {cap:'فيديو',p:'Flow / Veo',lane:'flow',st:'ok',note:'لقطة واحدة · رصيد محدود'},
+  {cap:'فيديو',p:'Flow / Veo',lane:'flow',st:'down',note:'رصيد ٢ كريدت · فيديو ٨ ث = ٢٤ · تجديد ١٧:٣٣ EET'},
   {cap:'فيديو',p:'Grok Imagine',lane:'grok',st:'ok',note:''},
   {cap:'فيديو',p:'Kiln Studio',lane:'studio',st:'down',note:'جسر مقفول'},
   {cap:'فيديو',p:'Manus Video',lane:'manus',st:'down',note:'حساب موقوف'},
@@ -294,7 +294,7 @@ const CATALOG={
   {cap:'صوت / موسيقى',p:'—',lane:'',st:'none',note:'مفيش مزود صوت متوصل'},
   {cap:'3D',p:'—',lane:'',st:'none',note:'مفيش مزود 3D متوصل'}
  ],
- chains:[['فيديو',['flow','grok','studio','manus']],['نص',['claude','gemini','chatgpt','grok']],['صورة',['gemini','grok','studio']],['صوت',[]],['3D',[]]]
+ chains:[['فيديو',['flow','grok','studio','manus']],['نص',['claude','gemini','chatgpt','grok']],['صورة',['gemini','grok','studio']],['بدائل مانوس',['chatgpt','claude','gemini','grok','hermes','antigravity']],['صوت',[]],['3D',[]]]
 };
 const STC={ok:['pass','متوصل'],down:['fail','واقف'],na:['none','مفيش سطح تشغيل'],unv:['wait','غير متحقق'],none:['none','مفيش مزود']};
 function renderLanes(){
@@ -317,7 +317,7 @@ function renderLanes(){
  $('#app').innerHTML='<h1 class="page">اللاينز والمزودين</h1><p class="sub">الوكيل، اختصاصه، وسيلة تنفيذه، وحالته الحقيقية. اللي مكتوب "متوصل" ليه نتيجة حقيقية في طلب — مش وعد.</p>'+errBox()
  +'<h2 class="sec">الوكلاء ('+CATALOG.agents.length+')</h2><div class="card pad0">'+ag+'</div>'
  +'<h2 class="sec">المزودين حسب النوع</h2><div class="card pad0">'+pv+'</div>'
- +'<h2 class="sec">سلاسل الـfailover</h2><div class="card pad0">'+ch+'</div>'
+ +'<h2 class="sec">خريطة البدائل (failover)</h2><p class="sub" style="margin-top:-4px">أي لاين وقع، الطلب بيكمّل على اللي بعده في السلسلة أوتوماتيك — ومن غير ما حد يتدخل.</p><div class="card pad0">'+ch+'</div>'
  +'<h2 class="sec">حالة اللاينز من الطابور</h2><div class="card pad0">'+rows+'</div>';
 }
 function renderNew(){
