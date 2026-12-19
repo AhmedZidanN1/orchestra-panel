@@ -1,8 +1,8 @@
-
- 
- 
- Orchestra — استوديو الطلبات 
- 
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0c11">
+<title>Orchestra — استوديو الطلبات</title>
+<style>
 :root{--bg:#0a0c11;--panel:#12161f;--panel2:#161c27;--line:#232a38;--teal:#3fd6c8;--mag:#ff4fa3;--amber:#e0a33e;--blue:#7b9bff;--txt:#e8ecf3;--dim:#8b95a7;--r:14px}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;overflow-x:hidden}
@@ -122,23 +122,23 @@ footer{color:var(--dim);font-size:11.5px;text-align:center;padding:26px 0 0}
  .reqhead h1{font-size:17.5px}
  .pill{font-size:11px;padding:4px 9px}
 }
- 
- 
- ◈ Orchestra 
- 
- جارٍ الاتصال… 
- 
- 
- 
- 
- 
+</style></head><body>
+<header>
+ <div class="brand"><div class="logo">◈</div>Orchestra</div>
+ <nav class="top" id="navtop"></nav>
+ <div class="pill" id="conn"><i class="pdot off"></i><span>جارٍ الاتصال…</span></div>
+</header>
+<main id="app"></main>
+<nav class="bottom" id="navbot"></nav>
+<div class="toast" id="toast"></div>
+<script>
 const API='https://script.google.com/macros/s/AKfycbwh_GjMK7tgA4EUYb1ZME6p5dYM4p_hhv-yK4yYaPVAtRCWkNGaPYOIhVaHfraJn_sDdw/exec';
 const LANES=[['wan1','Wan 2.2 (HF)'],['wan2','Wan 2.2 Lora (HF)'],['flow','Flow'],['studio','Studio'],['grok','Grok'],['claude','Claude'],['gemini','Gemini'],['chatgpt','ChatGPT'],['instinct','Instinct'],['opencode','OpenCode'],['hermes','Hermes'],['antigravity','Antigravity'],['arena','Arena'],['gemini-3.8-flash-high','gemini-3.8-flash-high'],['gpt-6.3-astra-medium','gpt-6.3-astra-medium'],['deepseek-v4.1-flash-high','deepseek-v4.1-flash-high'],['claude-sonnet-5-5-high','claude-sonnet-5-5-high'],['kimi-k3.1-pro-max','kimi-k3.1-pro-max'],['grok-4.6-medium','grok-4.6-medium'],['qwen3.8-27b','qwen3.8-27b'],['minimax-m3','minimax-m3'],['gpt-6.1-terra-low','gpt-6.1-terra-low'],['gemini-4-hydrogen-high','gemini-4-hydrogen-high'],['mimo-v2.6-pro','mimo-v2.6-pro'],['kimi-k3','kimi-k3'],['mimo-v2.6-flash','mimo-v2.6-flash'],['deepseek-v4.1-flash-max','deepseek-v4.1-flash-max'],['claude-haiku-5.5-high','claude-haiku-5.5-high'],['ergo-1.0','ergo-1.0'],['hy4-flash','hy4-flash'],['muse-spark-1.3-xhigh','muse-spark-1.3-xhigh'],['gpt-6-luna-max','gpt-6-luna-max'],['inkling-medium','inkling-medium'],['muse-ember-max','muse-ember-max']];
 const ST_LABEL={queued:'قيد الانتظار',running:'شغال',done:'خلص',failed:'فشل'};
 const NAV=[['#/','الطلبات','☰'],['#/new','طلب جديد','＋'],['#/lanes','اللاينز','◧']];
 const S={items:[],loaded:false,filter:'all',q:'',last:null,busy:false,err:''};
 const $=s=>document.querySelector(s);
-const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&','<':'<','>':'>','"':'"',"'":'''}[c]));
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clean=s=>String(s==null?'':s).replace(/\u001b\[[0-9;]*m/g,'').replace(/\r/g,'').trim();
 const fmt=t=>{try{return new Date(t).toLocaleString('ar-EG',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return t||''}};
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),1800)}
@@ -150,31 +150,31 @@ function laneState(x){
  const reason=clean(x.error||'');
  if(x.s==='failed') return {k:'fail',t:'فشل',why:reason||(clean(x.note||'')?'':'فشل من غير سبب مسجّل.'),kind:'fail'};
  if(x.s==='done'){
- if(x.review==='pass') return {k:'pass',t:'قبول',why:'',kind:'pass'};
- if(x.review==='fail') return {k:'fail',t:'مرفوض',why:reason||clean(x.note||'').slice(0,300)||'المراجعة رفضته.',kind:'fail'};
- return {k:'run',t:'خلص · مستني المراجعة',why:'',kind:'run'};
+  if(x.review==='pass') return {k:'pass',t:'قبول',why:'',kind:'pass'};
+  if(x.review==='fail') return {k:'fail',t:'مرفوض',why:reason||clean(x.note||'').slice(0,300)||'المراجعة رفضته.',kind:'fail'};
+  return {k:'run',t:'خلص · مستني المراجعة',why:'',kind:'run'};
  }
  if(x.s==='queued'||x.s==='forwarded') return {k:'wait',t:x.s==='forwarded'?'اتبعت · مستني الرد':'في الطابور',why:'',kind:'wait'};
  return {k:'run',t:'شغال',why:'',kind:'run'};
 }
 function counts(it){const L=parseLanes(it);let p=0,f=0,r=0,n=0;LANES.forEach(([k])=>{n++;const s=laneState(L[k]);if(s.k==='pass')p++;else if(s.k==='fail')f++;else if(L[k])r++});return{p,f,r,n,w:n-p-f-r}}
-function barHtml(c,cls){const w=v=>(v/c.n*100).toFixed(1)+'%';return ' '}
+function barHtml(c,cls){const w=v=>(v/c.n*100).toFixed(1)+'%';return '<div class="'+cls+'"><i class="p" style="width:'+w(c.p)+'"></i><i class="f" style="width:'+w(c.f)+'"></i><i class="r" style="width:'+w(c.r)+'"></i></div>'}
 async function load(silent){
  try{
- const r=await fetch(API+'?limit=60&t='+Date.now(),{cache:'no-store'});
- if(!r.ok) throw new Error('HTTP '+r.status);
- const d=await r.json();
- if(!d.ok) throw new Error(d.error||'رد غير متوقع');
- S.items=(d.items||[]).slice().reverse();S.loaded=true;S.err='';S.last=new Date();
- const run=S.items.filter(i=>i.status==='running'||i.status==='queued').length;
- setConn(true,'متصل · '+S.items.length+' طلب'+(run?' · '+run+' شغالين':''));
+  const r=await fetch(API+'?limit=60&t='+Date.now(),{cache:'no-store'});
+  if(!r.ok) throw new Error('HTTP '+r.status);
+  const d=await r.json();
+  if(!d.ok) throw new Error(d.error||'رد غير متوقع');
+  S.items=(d.items||[]).slice().reverse();S.loaded=true;S.err='';S.last=new Date();
+  const run=S.items.filter(i=>i.status==='running'||i.status==='queued').length;
+  setConn(true,'متصل · '+S.items.length+' طلب'+(run?' · '+run+' شغالين':''));
  }catch(e){S.err=e.message;setConn(false,'الطابور مش راد');}
  if(!silent||S.loaded) render();
 }
 function setConn(ok,txt){const p=$('#conn');p.querySelector('.pdot').className='pdot'+(ok?'':' off');p.querySelector('span').textContent=txt}
 function route(){const h=location.hash||'#/';if(h.startsWith('#/req/'))return{v:'req',id:decodeURIComponent(h.slice(6))};if(h==='#/new')return{v:'new'};if(h==='#/lanes')return{v:'lanes'};return{v:'list'}}
-function navHtml(cur){return NAV.map(([h,l,ic])=>' '+l+' ').join('')}
-function navBot(cur){return NAV.map(([h,l,ic])=>' '+ic+' '+l+' ').join('')}
+function navHtml(cur){return NAV.map(([h,l,ic])=>'<a class="tab'+(cur===h?' on':'')+'" href="'+h+'">'+l+'</a>').join('')}
+function navBot(cur){return NAV.map(([h,l,ic])=>'<a class="'+(cur===h?'on':'')+'" href="'+h+'"><span class="ic">'+ic+'</span>'+l+'</a>').join('')}
 function render(){
  const r=route();const cur=r.v==='new'?'#/new':(r.v==='lanes'?'#/lanes':'#/');
  $('#navtop').innerHTML=navHtml(cur);$('#navbot').innerHTML=navBot(cur);
@@ -182,154 +182,154 @@ function render(){
  const keep=document.activeElement&&document.activeElement.id==='q';
  if(r.v==='list') renderList(); else if(r.v==='lanes') renderLanes(); else renderReq(r.id);
 }
-function errBox(){return S.err?' تعذر الاتصال بالطابور: '+esc(S.err)+' ':''}
+function errBox(){return S.err?'<div class="err">تعذر الاتصال بالطابور: '+esc(S.err)+'</div>':''}
 function renderList(){
  const all=S.items;
  const chips=[['all','الكل',all.length],['queued','قيد الانتظار',all.filter(i=>(i.status||'queued')==='queued').length],['running','شغال',all.filter(i=>i.status==='running').length],['done','خلص',all.filter(i=>i.status==='done').length],['failed','فشل',all.filter(i=>i.status==='failed').length]];
  if(!$('#rlist')){
- $('#app').innerHTML=' سجل الطلبات كل طلب ليه معرّف، وتقدر تتابع حالته لحد ما النتيجة تظهر. '+errBox()+' '
- +' ＋ طلب جديد '
- +' ';
+  $('#app').innerHTML='<h1 class="page">سجل الطلبات</h1><p class="sub">كل طلب ليه معرّف، وتقدر تتابع حالته لحد ما النتيجة تظهر.</p><div id="rerr">'+errBox()+'</div>'
+  +'<div class="toolbar"><input type="search" id="q" placeholder="ابحث في نص الطلب أو المعرّف…" value="'+esc(S.q)+'"><a class="go" style="padding:11px 18px;border-radius:11px;background:linear-gradient(135deg,var(--teal),#2fbfb2);color:#04100e;font-weight:700" href="#/new">＋ طلب جديد</a></div>'
+  +'<div class="chips" id="chips"></div><div class="rlist" id="rlist" style="margin-top:14px"></div><footer id="rfoot"></footer>';
  } else { $('#rerr').innerHTML=errBox(); }
- $('#chips').innerHTML=chips.map(([k,l,n])=>' '+l+' '+n+' ').join('');
+ $('#chips').innerHTML=chips.map(([k,l,n])=>'<button class="chip'+(S.filter===k?' on':'')+'" data-f="'+k+'">'+l+'<b>'+n+'</b></button>').join('');
  fillList();
 }
 function fillList(){
  const all=S.items,f=S.filter,q=S.q.trim().toLowerCase();
  const rows=all.filter(i=>(f==='all'||(i.status||'queued')===f)&&(!q||((i.text||'')+' '+i.id+' '+(i.best||'')).toLowerCase().includes(q)));
  const el=$('#rlist'); if(!el) return;
- el.innerHTML=!S.loaded?' جارٍ التحميل… ':(rows.length?rows.map(rowHtml).join(''):' '+(all.length?'مفيش طلبات بتطابق البحث أو الفلتر.':'مفيش طلبات لسه. ابدأ بأول طلب.')+' ');
+ el.innerHTML=!S.loaded?'<div class="empty">جارٍ التحميل…</div>':(rows.length?rows.map(rowHtml).join(''):'<div class="empty">'+(all.length?'مفيش طلبات بتطابق البحث أو الفلتر.':'مفيش طلبات لسه. ابدأ بأول طلب.')+'</div>');
  $('#rfoot').innerHTML=S.last?'آخر تحديث '+fmt(S.last)+' · بيتحدث تلقائي كل ١٥ ثانية':'';
 }
 function rowHtml(it){
  const c=counts(it),st=it.status||'queued';
- return ' '+esc(it.text)+' '+(ST_LABEL[st]||st)+' '+c.p+' / '+c.n+' قبول '+(c.f?' '+c.f+' فشل ':'')+(it.best?' أفضل: '+esc(it.best)+' ':'')+' '+esc(fmt(it.ts))+' '+barHtml(c,'mini')+' ';
+ return '<a class="ritem" href="#/req/'+encodeURIComponent(it.id)+'"><div class="t">'+esc(it.text)+'</div><div class="m"><span class="tag '+st+'">'+(ST_LABEL[st]||st)+'</span><span>'+c.p+' / '+c.n+' قبول</span>'+(c.f?'<span>'+c.f+' فشل</span>':'')+(it.best?'<span class="tag pass">أفضل: '+esc(it.best)+'</span>':'')+'<span style="margin-inline-start:auto">'+esc(fmt(it.ts))+'</span></div>'+barHtml(c,'mini')+'</a>';
 }
 function isVid(u){return /\.(mp4|webm|mov)(\?|$)/i.test(u||'')}
 function isImg(u){return /\.(jpe?g|png|webp|gif)(\?|$)/i.test(u||'')}
 function previewHtml(x){
  if(!x) return '';let h='';
  const u=x.url||'';
- if(u&&isVid(u)) h+=' ';
- else if(u&&isImg(u)) h+=' ';
- else if(u) h+=' فتح الملف ↗ ';
+ if(u&&isVid(u)) h+='<video controls playsinline preload="metadata" src="'+esc(u)+'"></video>';
+ else if(u&&isImg(u)) h+='<a href="'+esc(u)+'" target="_blank" rel="noopener"><img class="pv" loading="lazy" src="'+esc(u)+'" alt="معاينة"></a>';
+ else if(u) h+='<div class="kv"><a class="tag pass" href="'+esc(u)+'" target="_blank" rel="noopener">فتح الملف ↗</a></div>';
  const imgs=(x.images||[]).filter(Boolean);
- if(imgs.length) h+=' '+imgs.map(s=>' ').join('')+' ';
+ if(imgs.length) h+='<div class="strip" style="margin-top:10px">'+imgs.map(s=>'<a href="'+esc(s)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+esc(s)+'" alt=""></a>').join('')+'</div>';
  const sh=x.out&&Array.isArray(x.out.shots)?x.out.shots:null;
- if(sh&&sh.length) h+=' اللقطات ('+sh.length+') '+sh.map(s=>' '+esc(s.t||'')+' — '+esc(s.desc||'')+' ').join('')+' ';
+ if(sh&&sh.length) h+='<details><summary>اللقطات ('+sh.length+')</summary><ol>'+sh.map(s=>'<li><b dir="ltr">'+esc(s.t||'')+'</b> — '+esc(s.desc||'')+'</li>').join('')+'</ol></details>';
  return h;
 }
 function noteHtml(x,stt){
  const note=clean(x&&x.note||'');
  if(!note) return '';
- if(note.length<=260) return ' '+esc(note)+' ';
- return ' '+esc(note.slice(0,220))+'… الملاحظة كاملة '+esc(note)+' ';
+ if(note.length<=260) return '<p class="note">'+esc(note)+'</p>';
+ return '<p class="note">'+esc(note.slice(0,220))+'…</p><details><summary>الملاحظة كاملة</summary><p class="note">'+esc(note)+'</p></details>';
 }
 function laneCard(k,label,L,it){
  const x=L[k],s=laneState(x);
  if(k==='instinct') return instinctCard(label,x,s);
  const kv=[];
  if(x){ if(x.shots!=null&&x.shots!=='') kv.push(x.shots+' لقطة'); if(x.dur) kv.push(x.dur+' ث'); if(x.dims) kv.push(esc(x.dims)); if(x.engine) kv.push(esc(x.engine)); }
- const refs=x&&x.refs_used?' '+esc(x.refs_used)+' ريفرنس ':'';
+ const refs=x&&x.refs_used?'<span class="tag pass">'+esc(x.refs_used)+' ريفرنس</span>':'';
  const hasVid=x&&x.url&&isVid(x.url);
- return ' '+esc(label)+' '+refs+' '+esc(s.t)+' '
- +(x?noteHtml(x,s):'')
- +(s.why&&(s.k==='fail'||s.k==='none')?' '+esc(s.why)+' ':'')
- +(kv.length?' '+kv.map(v=>' '+v+' ').join('')+' ':'')
- +previewHtml(x)+' ';
+ return '<div class="card'+(hasVid?' wide':'')+'"><div class="lane-h"><b>'+esc(label)+'</b><div class="sp">'+refs+'<span class="tag '+s.kind+'">'+esc(s.t)+'</span></div></div>'
+  +(x?noteHtml(x,s):'')
+  +(s.why&&(s.k==='fail'||s.k==='none')?'<div class="why'+(s.k==='none'?' wait':'')+'">'+esc(s.why)+'</div>':'')
+  +(kv.length?'<div class="kv">'+kv.map(v=>'<span class="tag">'+v+'</span>').join('')+'</div>':'')
+  +previewHtml(x)+'</div>';
 }
 function instinctCard(label,x,s){
  const ask=clean(x&&x.ask||'');
  let status=s.t,kind=s.kind;
  if(x&&x.s==='queued'){status='مستني Instinct';kind='wait'}
- return ' '+esc(label)+' '+(x&&x.refs_used?' '+esc(x.refs_used)+' ريفرنس ':'')+' '+esc(status)+' '
- +(ask?' الطلب اللي اتبعت لـInstinct:\n'+esc(ask)+' ':'')
- +(x&&x.s==='queued'?' الطلب اتسجل وهيتحوّل لـInstinct في أقرب دورة للأوركسترا (لحد ١٠ دقايق). الرد هيظهر هنا. ':'')
- +(x&&x.s==='forwarded'?' اتبعت لـInstinct وبانتظار الرد. ':'')
- +(x&&x.s!=='queued'&&x.s!=='forwarded'?noteHtml(x,s):'')
- +(s.why&&s.k==='fail'?' '+esc(s.why)+' ':'')
- +(x&&(x.shots||x.dur)?' '+(x.shots?' '+esc(x.shots)+' لقطة ':'')+(x.dur?' '+esc(x.dur)+' ث ':'')+' ':'')
- +previewHtml(x)+' ';
+ return '<div class="card ins"><div class="lane-h"><b>'+esc(label)+'</b><div class="sp">'+(x&&x.refs_used?'<span class="tag pass">'+esc(x.refs_used)+' ريفرنس</span>':'')+'<span class="tag '+kind+'">'+esc(status)+'</span></div></div>'
+  +(ask?'<div class="ask">الطلب اللي اتبعت لـInstinct:\n'+esc(ask)+'</div>':'')
+  +(x&&x.s==='queued'?'<div class="why wait">الطلب اتسجل وهيتحوّل لـInstinct في أقرب دورة للأوركسترا (لحد ١٠ دقايق). الرد هيظهر هنا.</div>':'')
+  +(x&&x.s==='forwarded'?'<div class="why wait">اتبعت لـInstinct وبانتظار الرد.</div>':'')
+  +(x&&x.s!=='queued'&&x.s!=='forwarded'?noteHtml(x,s):'')
+  +(s.why&&s.k==='fail'?'<div class="why">'+esc(s.why)+'</div>':'')
+  +(x&&(x.shots||x.dur)?'<div class="kv">'+(x.shots?'<span class="tag">'+esc(x.shots)+' لقطة</span>':'')+(x.dur?'<span class="tag">'+esc(x.dur)+' ث</span>':'')+'</div>':'')
+  +previewHtml(x)+'</div>';
 }
 function renderReq(id){
- if(!S.loaded){$('#app').innerHTML=' جارٍ التحميل… ';return}
+ if(!S.loaded){$('#app').innerHTML='<div class="empty">جارٍ التحميل…</div>';return}
  const it=S.items.find(x=>x.id===id);
- if(!it){$('#app').innerHTML=' ← رجوع للطلبات '+errBox()+' الطلب '+esc(id)+' مش موجود في آخر ٦٠ طلب. ';return}
+ if(!it){$('#app').innerHTML='<a class="back" href="#/">← رجوع للطلبات</a>'+errBox()+'<div class="empty">الطلب <code>'+esc(id)+'</code> مش موجود في آخر ٦٠ طلب.</div>';return}
  const L=parseLanes(it),c=counts(it),st=it.status||'queued';
  const refs=L.refs&&L.refs.urls&&L.refs.urls.length?L.refs:null;
  const bestS=it.best?laneState(L[it.best]):null;
- $('#app').innerHTML=' ← كل الطلبات '+errBox()
- +' '+esc(it.text)+' '+(ST_LABEL[st]||st)+' '+esc(it.id)+' '+esc(fmt(it.ts))+' نسخ المعرّف نسخ الرابط '
- +' '+barHtml(c,'bar')+' ● '+c.p+' قبول ● '+c.f+' مرفوض/فشل ● '+c.r+' شغال ● '+c.w+' لسه '
- +(it.best?' النتيجة الأفضل '+esc(it.best)+' '+esc(clean(it.verdict||''))+' آخر تحديث للصف: '+esc(fmt(it.updated||it.ts))+' ':'')
- +(refs?' الريفرنس · '+esc(refs.n||refs.urls.length)+' من '+esc(refs.src||'')+' '+refs.urls.map((u,i)=>' ').join('')+' ':'')
- +' اللاينز على الطلب ده '+LANES.map(([k,l])=>laneCard(k,l,L,it)).join('')+' '
- +' '+(S.last?'آخر تحديث '+fmt(S.last):'')+' · بيتحدث تلقائي كل ١٥ ثانية ';
+ $('#app').innerHTML='<a class="back" href="#/">← كل الطلبات</a>'+errBox()
+ +'<div class="reqhead"><h1>'+esc(it.text)+'</h1><div class="meta"><span class="tag '+st+'">'+(ST_LABEL[st]||st)+'</span><code>'+esc(it.id)+'</code><span>'+esc(fmt(it.ts))+'</span><button class="ghost" data-copy="'+esc(it.id)+'">نسخ المعرّف</button><button class="ghost" data-copy="'+esc(location.href.split('#')[0]+'#/req/'+it.id)+'">نسخ الرابط</button></div></div>'
+ +'<div class="prog">'+barHtml(c,'bar')+'<div class="legend"><span style="color:var(--teal)">● '+c.p+' قبول</span><span style="color:var(--mag)">● '+c.f+' مرفوض/فشل</span><span style="color:var(--amber)">● '+c.r+' شغال</span><span>● '+c.w+' لسه</span></div></div>'
+ +(it.best?'<div class="card best" style="margin-top:14px"><div style="color:var(--teal);font-size:12.5px;margin-bottom:4px">النتيجة الأفضل</div><div class="big">'+esc(it.best)+'</div><p class="note">'+esc(clean(it.verdict||''))+'</p><p class="note" style="color:var(--dim)">آخر تحديث للصف: '+esc(fmt(it.updated||it.ts))+'</p></div>':'')
+ +(refs?'<h2 class="sec">الريفرنس · '+esc(refs.n||refs.urls.length)+' من '+esc(refs.src||'')+'</h2><div class="strip">'+refs.urls.map((u,i)=>'<a href="'+esc((refs.links||[])[Math.min(i,(refs.links||[]).length-1)]||u)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+esc(u)+'" alt="ريفرنس '+(i+1)+'"></a>').join('')+'</div>':'')
+ +'<h2 class="sec">اللاينز على الطلب ده</h2><div class="grid">'+LANES.map(([k,l])=>laneCard(k,l,L,it)).join('')+'</div>'
+ +'<footer>'+(S.last?'آخر تحديث '+fmt(S.last):'')+' · بيتحدث تلقائي كل ١٥ ثانية</footer>';
 }
 const CATALOG={
  agents:[
- {k:'flow',n:'Flow (Veo)',spec:'فيديو — لقطة واحدة',ex:'جلسة متصفح',st:'ok',proof:'req-efde0f1b-63d',note:'رصيد ٢ كريدت بس. فيديو ٨ ث = ٢٤ كريدت. التجديد ١٧:٣٣ EET. أطول لقطة حقيقية اتعملت قبل كده: ٤.٠٣ ث.'},
- {k:'grok',n:'Grok',spec:'نص + فيديو (Imagine)',ex:'جلسة متصفح',st:'ok',proof:'req-efde0f1b-63d',note:'مسجّل دخول. بيرجّع High Demand أحيانًا فبيعيد المحاولة مرة.'},
- {k:'claude',n:'Claude',spec:'نص + خطط لقطات JSON',ex:'جلسة متصفح',st:'ok',proof:'req-efde0f1b-63d',note:'مسجّل دخول على ahmedzidaann5.'},
- {k:'gemini',n:'Gemini',spec:'نص + تحليل صور',ex:'جلسة متصفح',st:'ok',proof:'req-efde0f1b-63d',note:'مسجّل دخول.'},
- {k:'chatgpt',n:'ChatGPT',spec:'نص',ex:'جلسة متصفح (config-c)',st:'ok',proof:'req-efde0f1b-63d',note:'config-h مش مسجّل، بنستخدم config-c.'},
- {k:'instinct',n:'Instinct',spec:'تنسيق وتوزيع الطلبات',ex:'جسر رسائل لـmain',st:'ok',proof:'',note:'أي طلب فيه خانة Instinct بيتبعت لـmain وردّه بيرجع في نفس الكارت.'},
- {k:'wan1',n:'Wan 2.2 I2V (HF)',spec:'فيديو من صورة · ٥ ث · ١٦fps',ex:'متصفح HF مسجّل + فورم السبيس',st:'ok',note:'take ٢: ٥.٠٦ ث، صفر قطع، ٨٣٢×٤٨٠. سبيس zerogpu-aoti/wan2-2-fp8da-aoti-faster. الحصة لكل حساب ~٣ تشغيلات وبتتشارك بين كل السبيسات — الحسابين الحاليين مستهلكين لحد التجديد.'},
- {k:'wan2',n:'Wan 2.2 Custom Lora (HF)',spec:'فيديو من صورة · حركة قوية',ex:'متصفح HF + فورم السبيس',st:'ok',note:'take ٣: أفضل حركة جسم لحد دلوقتي (وقوف، اشتباك، سحب سيف)، ٤.٨ ث، صفر قطع. سبيس Ridinthatjawn/Wan_2.2_I2V_14B_Custom_Lora.'},
- {k:'studio',n:'Studio (Kiln)',spec:'توليد موشن/فيديو',ex:'جسر API',st:'down',proof:'',note:'الجسر بيرد 401 this studio is private على كل المسارات. متوقف لحد ما يتفتح.'},
- {k:'manus',n:'Manus',spec:'وكيل عام',ex:'جلسة متصفح',st:'down',proof:'',note:'الحساب موقوف (مخالفة شروط استخدام) — استئناف ٣-٥ أيام عمل.'},
- {k:'opencode',n:'OpenCode',spec:'كود/تيرمنال',ex:'تطبيق محلي',st:'na',proof:'',note:'مفيش نسخة ويب ولا API — مش قابل للتوصيل بالبانل.'},
- {k:'hermes',n:'Hermes',spec:'موبايل/ديسكتوب',ex:'تطبيق',st:'na',proof:'',note:'مفيش نسخة ويب.'},
- {k:'antigravity',n:'Antigravity',spec:'تطبيق سطح مكتب',ex:'تطبيق',st:'na',proof:'',note:'مفيش نسخة ويب.'}
+  {k:'flow',n:'Flow (Veo)',spec:'فيديو — لقطة واحدة',ex:'جلسة متصفح',st:'ok',proof:'req-efde0f1b-63d',note:'رصيد ٢ كريدت بس. فيديو ٨ ث = ٢٤ كريدت. التجديد ١٧:٣٣ EET. أطول لقطة حقيقية اتعملت قبل كده: ٤.٠٣ ث.'},
+  {k:'grok',n:'Grok',spec:'نص + فيديو (Imagine)',ex:'جلسة متصفح',st:'ok',proof:'req-efde0f1b-63d',note:'مسجّل دخول. بيرجّع High Demand أحيانًا فبيعيد المحاولة مرة.'},
+  {k:'claude',n:'Claude',spec:'نص + خطط لقطات JSON',ex:'جلسة متصفح',st:'ok',proof:'req-efde0f1b-63d',note:'مسجّل دخول على ahmedzidaann5.'},
+  {k:'gemini',n:'Gemini',spec:'نص + تحليل صور',ex:'جلسة متصفح',st:'ok',proof:'req-efde0f1b-63d',note:'مسجّل دخول.'},
+  {k:'chatgpt',n:'ChatGPT',spec:'نص',ex:'جلسة متصفح (config-c)',st:'ok',proof:'req-efde0f1b-63d',note:'config-h مش مسجّل، بنستخدم config-c.'},
+  {k:'instinct',n:'Instinct',spec:'تنسيق وتوزيع الطلبات',ex:'جسر رسائل لـmain',st:'ok',proof:'',note:'أي طلب فيه خانة Instinct بيتبعت لـmain وردّه بيرجع في نفس الكارت.'},
+  {k:'wan1',n:'Wan 2.2 I2V (HF)',spec:'فيديو من صورة · ٥ ث · ١٦fps',ex:'متصفح HF مسجّل + فورم السبيس',st:'ok',note:'take ٢: ٥.٠٦ ث، صفر قطع، ٨٣٢×٤٨٠. سبيس zerogpu-aoti/wan2-2-fp8da-aoti-faster. الحصة لكل حساب ~٣ تشغيلات وبتتشارك بين كل السبيسات — الحسابين الحاليين مستهلكين لحد التجديد.'},
+  {k:'wan2',n:'Wan 2.2 Custom Lora (HF)',spec:'فيديو من صورة · حركة قوية',ex:'متصفح HF + فورم السبيس',st:'ok',note:'take ٣: أفضل حركة جسم لحد دلوقتي (وقوف، اشتباك، سحب سيف)، ٤.٨ ث، صفر قطع. سبيس Ridinthatjawn/Wan_2.2_I2V_14B_Custom_Lora.'},
+  {k:'studio',n:'Studio (Kiln)',spec:'توليد موشن/فيديو',ex:'جسر API',st:'down',proof:'',note:'الجسر بيرد 401 this studio is private على كل المسارات. متوقف لحد ما يتفتح.'},
+  {k:'manus',n:'Manus',spec:'وكيل عام',ex:'جلسة متصفح',st:'down',proof:'',note:'الحساب موقوف (مخالفة شروط استخدام) — استئناف ٣-٥ أيام عمل.'},
+  {k:'opencode',n:'OpenCode',spec:'كود/تيرمنال',ex:'تطبيق محلي',st:'na',proof:'',note:'مفيش نسخة ويب ولا API — مش قابل للتوصيل بالبانل.'},
+  {k:'hermes',n:'Hermes',spec:'موبايل/ديسكتوب',ex:'تطبيق',st:'na',proof:'',note:'مفيش نسخة ويب.'},
+  {k:'antigravity',n:'Antigravity',spec:'تطبيق سطح مكتب',ex:'تطبيق',st:'na',proof:'',note:'مفيش نسخة ويب.'}
  ],
  providers:[
- {cap:'فيديو',p:'Flow / Veo',lane:'flow',st:'down',note:'رصيد ٢ كريدت · فيديو ٨ ث = ٢٤ · تجديد ١٧:٣٣ EET'},
- {cap:'فيديو',p:'Grok Imagine',lane:'grok',st:'ok',note:''},
- {cap:'فيديو',p:'Wan 2.2 (HF)',lane:'wan1',st:'ok',note:'مجاني · من غير كريدتس · صفر قطع'},
- {cap:'فيديو',p:'Kiln Studio',lane:'studio',st:'down',note:'جسر مقفول'},
- {cap:'فيديو',p:'Manus Video',lane:'manus',st:'down',note:'حساب موقوف'},
- {cap:'نص',p:'Claude',lane:'claude',st:'ok',note:''},
- {cap:'نص',p:'Gemini',lane:'gemini',st:'ok',note:''},
- {cap:'نص',p:'ChatGPT',lane:'chatgpt',st:'ok',note:''},
- {cap:'نص',p:'Grok',lane:'grok',st:'ok',note:''},
- {cap:'صورة',p:'Gemini (image)',lane:'gemini',st:'unv',note:'لسه ما اتجربش من البانل'},
- {cap:'صورة',p:'Kiln Studio',lane:'studio',st:'down',note:'جسر مقفول'},
- {cap:'صوت / موسيقى',p:'—',lane:'',st:'none',note:'مفيش مزود صوت متوصل'},
- {cap:'3D',p:'—',lane:'',st:'none',note:'مفيش مزود 3D متوصل'}
+  {cap:'فيديو',p:'Flow / Veo',lane:'flow',st:'down',note:'رصيد ٢ كريدت · فيديو ٨ ث = ٢٤ · تجديد ١٧:٣٣ EET'},
+  {cap:'فيديو',p:'Grok Imagine',lane:'grok',st:'ok',note:''},
+  {cap:'فيديو',p:'Wan 2.2 (HF)',lane:'wan1',st:'ok',note:'مجاني · من غير كريدتس · صفر قطع'},
+  {cap:'فيديو',p:'Kiln Studio',lane:'studio',st:'down',note:'جسر مقفول'},
+  {cap:'فيديو',p:'Manus Video',lane:'manus',st:'down',note:'حساب موقوف'},
+  {cap:'نص',p:'Claude',lane:'claude',st:'ok',note:''},
+  {cap:'نص',p:'Gemini',lane:'gemini',st:'ok',note:''},
+  {cap:'نص',p:'ChatGPT',lane:'chatgpt',st:'ok',note:''},
+  {cap:'نص',p:'Grok',lane:'grok',st:'ok',note:''},
+  {cap:'صورة',p:'Gemini (image)',lane:'gemini',st:'unv',note:'لسه ما اتجربش من البانل'},
+  {cap:'صورة',p:'Kiln Studio',lane:'studio',st:'down',note:'جسر مقفول'},
+  {cap:'صوت / موسيقى',p:'—',lane:'',st:'none',note:'مفيش مزود صوت متوصل'},
+  {cap:'3D',p:'—',lane:'',st:'none',note:'مفيش مزود 3D متوصل'}
  ],
  chains:[['فيديو',['wan1','wan2','flow','studio','manus']],['نص',['claude','gemini','chatgpt','grok']],['صورة',['gemini','grok','studio']],['بدائل مانوس',['chatgpt','claude','gemini','grok','hermes','antigravity']],['صوت',[]],['3D',[]]]
 };
 const STC={ok:['pass','متوصل'],down:['fail','واقف'],na:['none','مفيش سطح تشغيل'],unv:['wait','غير متحقق'],none:['none','مفيش مزود']};
 function renderLanes(){
- if(!S.loaded){$('#app').innerHTML=' جارٍ التحميل… ';return}
+ if(!S.loaded){$('#app').innerHTML='<div class="empty">جارٍ التحميل…</div>';return}
  const live={};
  S.items.forEach(it=>{const L=parseLanes(it);LANES.forEach(([k])=>{if(L[k]&&!live[k])live[k]={x:L[k],it}})});
  const rows=LANES.map(([k,l])=>{
- let p=0,f=0,tot=0,last=null,lastIt=null;
- S.items.forEach(it=>{const x=parseLanes(it)[k];if(!x)return;tot++;const s=laneState(x);if(s.k==='pass')p++;if(s.k==='fail')f++;if(!last){last=x;lastIt=it}});
- const s=laneState(last);
- return ' '+esc(l)+' '+tot+' طلب · '+p+' قبول · '+f+' فشل '
- +(last?' آخر نتيجة على '+esc(clean(lastIt.text).slice(0,60))+' '+(s.why?' '+esc(s.why)+' ':'')+(last.note&&!s.why?' '+esc(clean(last.note).slice(0,200))+(clean(last.note).length>200?'…':'')+' ':''):' ما اشتغلش على أي طلب لسه. ')
- +' '+(last?esc(s.t):'—')+' ';
+  let p=0,f=0,tot=0,last=null,lastIt=null;
+  S.items.forEach(it=>{const x=parseLanes(it)[k];if(!x)return;tot++;const s=laneState(x);if(s.k==='pass')p++;if(s.k==='fail')f++;if(!last){last=x;lastIt=it}});
+  const s=laneState(last);
+  return '<div class="lanerow"><div class="n">'+esc(l)+'<small>'+tot+' طلب · '+p+' قبول · '+f+' فشل</small></div><div>'
+   +(last?'<div class="note" style="margin-top:0">آخر نتيجة على <a href="#/req/'+encodeURIComponent(lastIt.id)+'">'+esc(clean(lastIt.text).slice(0,60))+'</a></div>'+(s.why?'<div class="why">'+esc(s.why)+'</div>':'')+(last.note&&!s.why?'<p class="note">'+esc(clean(last.note).slice(0,200))+(clean(last.note).length>200?'…':'')+'</p>':''):'<div class="why wait">ما اشتغلش على أي طلب لسه.</div>')
+   +'</div><span class="tag '+(last?s.kind:'none')+'">'+(last?esc(s.t):'—')+'</span></div>';
  }).join('');
- const ag=CATALOG.agents.map(a=>{const c=STC[a.st];const pr=a.proof?' إثبات ':'';
- return ' '+esc(a.n)+' '+esc(a.spec)+' '+esc(a.ex)+' · '+c[1]+' '+pr+' '+(a.note?' '+esc(a.note)+' ':'')+' '+c[1]+' '}).join('');
+ const ag=CATALOG.agents.map(a=>{const c=STC[a.st];const pr=a.proof?'<a href="#/req/'+encodeURIComponent(a.proof)+'">إثبات</a>':'';
+  return '<div class="lanerow"><div class="n">'+esc(a.n)+'<small>'+esc(a.spec)+'</small></div><div><div class="note" style="margin-top:0">'+esc(a.ex)+' · <span class="tag '+c[0]+'">'+c[1]+'</span> '+pr+'</div>'+(a.note?'<p class="note" style="color:var(--dim)">'+esc(a.note)+'</p>':'')+'</div><span class="tag '+c[0]+'">'+c[1]+'</span></div>'}).join('');
  const pv=CATALOG.providers.map(p=>{const c=STC[p.st];
- return ' '+esc(p.cap)+' '+esc(p.p)+' '+(p.note?' '+esc(p.note)+' ':'')+(p.lane?' اللاين: '+esc(p.lane)+' ':'')+' '+c[1]+' '}).join('');
- const ch=CATALOG.chains.map(([cap,arr])=>' '+esc(cap)+' '+(arr.length?arr.map((k,i)=>(i?' → ':'')+' '+esc(k)+' ').join(''):' مفيش مزود — الطلب بيرجع failed بالسبب ')+' '+(arr.length?'failover':'—')+' ').join('');
- $('#app').innerHTML=' اللاينز والمزودين الوكيل، اختصاصه، وسيلة تنفيذه، وحالته الحقيقية. اللي مكتوب "متوصل" ليه نتيجة حقيقية في طلب — مش وعد. '+errBox()
- +' الوكلاء ('+CATALOG.agents.length+') '+ag+' '
- +' المزودين حسب النوع '+pv+' '
- +' خريطة البدائل (failover) أي لاين وقع، الطلب بيكمّل على اللي بعده في السلسلة أوتوماتيك — ومن غير ما حد يتدخل. '+ch+' '
- +' حالة اللاينز من الطابور '+rows+' ';
+  return '<div class="lanerow"><div class="n">'+esc(p.cap)+'<small>'+esc(p.p)+'</small></div><div>'+(p.note?'<p class="note" style="margin-top:0;color:var(--dim)">'+esc(p.note)+'</p>':'')+(p.lane?'<p class="note" style="margin-top:0;color:var(--dim)">اللاين: '+esc(p.lane)+'</p>':'')+'</div><span class="tag '+c[0]+'">'+c[1]+'</span></div>'}).join('');
+ const ch=CATALOG.chains.map(([cap,arr])=>'<div class="lanerow"><div class="n">'+esc(cap)+'</div><div class="note" style="margin-top:0">'+(arr.length?arr.map((k,i)=>(i?'<span style="color:var(--dim)"> → </span>':'')+'<b>'+esc(k)+'</b>').join(''):'<span style="color:var(--dim)">مفيش مزود — الطلب بيرجع failed بالسبب</span>')+'</div><span class="tag '+(arr.length?'wait':'none')+'">'+(arr.length?'failover':'—')+'</span></div>').join('');
+ $('#app').innerHTML='<h1 class="page">اللاينز والمزودين</h1><p class="sub">الوكيل، اختصاصه، وسيلة تنفيذه، وحالته الحقيقية. اللي مكتوب "متوصل" ليه نتيجة حقيقية في طلب — مش وعد.</p>'+errBox()
+ +'<h2 class="sec">الوكلاء ('+CATALOG.agents.length+')</h2><div class="card pad0">'+ag+'</div>'
+ +'<h2 class="sec">المزودين حسب النوع</h2><div class="card pad0">'+pv+'</div>'
+ +'<h2 class="sec">خريطة البدائل (failover)</h2><p class="sub" style="margin-top:-4px">أي لاين وقع، الطلب بيكمّل على اللي بعده في السلسلة أوتوماتيك — ومن غير ما حد يتدخل.</p><div class="card pad0">'+ch+'</div>'
+ +'<h2 class="sec">حالة اللاينز من الطابور</h2><div class="card pad0">'+rows+'</div>';
 }
 function renderNew(){
- $('#app').innerHTML=' طلب جديد اكتب الطلب مرة واحدة، والأوركسترا بتوزعه على كل اللاينز وترجع النتيجة في صفحة الطلب. '
- +' وصف الطلب '
- +' ابعت الطلب كمان لـInstinct '
- +' Instinct بيستلم الطلب كطلب له، ويوزعه على الوكلاء، ويرجّع النتيجة في كارت Instinct جوه صفحة الطلب. بيتحوّل في أقرب دورة للأوركسترا (لحد ١٠ دقايق). '
- +' ملاحظة خاصة لـInstinct (اختياري — لو فاضية بيتبعت نص الطلب نفسه) '
- +' سجّل الطلب Ctrl + Enter للإرسال ';
+ $('#app').innerHTML='<h1 class="page">طلب جديد</h1><p class="sub">اكتب الطلب مرة واحدة، والأوركسترا بتوزعه على كل اللاينز وترجع النتيجة في صفحة الطلب.</p>'
+ +'<form id="nr-form" class="card" autocomplete="off"><div class="field"><label for="nr-text">وصف الطلب</label><textarea id="nr-text" placeholder="مثال: ريل 20 ثانية عن القاهرة بالليل، 6 لقطات، إضاءة نيون، أفقي 16:9"></textarea></div>'
+ +'<div class="card" style="background:#0e131b;border-color:#3d3566;margin-bottom:14px"><label class="switch"><input type="checkbox" id="nr-ins" checked> ابعت الطلب كمان لـInstinct</label>'
+ +'<p class="hint" style="margin:8px 0 10px">Instinct بيستلم الطلب كطلب له، ويوزعه على الوكلاء، ويرجّع النتيجة في كارت Instinct جوه صفحة الطلب. بيتحوّل في أقرب دورة للأوركسترا (لحد ١٠ دقايق).</p>'
+ +'<div id="nr-insbox"><label class="hint" for="nr-ask" style="display:block;margin-bottom:6px">ملاحظة خاصة لـInstinct (اختياري — لو فاضية بيتبعت نص الطلب نفسه)</label><textarea id="nr-ask" style="min-height:70px" placeholder="مثال: ركّز على المونتاج والصوت…"></textarea></div></div>'
+ +'<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="go" id="nr-go" type="submit">سجّل الطلب</button><span class="hint">Ctrl + Enter للإرسال</span></div><div id="nr-msg"></div></form>';
  $('#nr-ins').addEventListener('change',e=>{$('#nr-insbox').style.display=e.target.checked?'':'none'});
  $('#nr-form').addEventListener('submit',submitNew);
  $('#nr-text').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();submitNew(e)}});
@@ -342,20 +342,20 @@ async function submitNew(e){
  e.preventDefault();if(S.busy)return;
  const text=$('#nr-text').value.trim(),useIns=$('#nr-ins').checked,ask=$('#nr-ask').value.trim();
  const msg=$('#nr-msg');
- if(text.length<6){msg.innerHTML=' اكتب وصف الطلب (٦ حروف على الأقل). ';return}
- S.busy=true;$('#nr-go').disabled=true;msg.innerHTML=' بيتسجل في الطابور… ';
+ if(text.length<6){msg.innerHTML='<div class="err">اكتب وصف الطلب (٦ حروف على الأقل).</div>';return}
+ S.busy=true;$('#nr-go').disabled=true;msg.innerHTML='<div class="hint" style="margin-top:10px">بيتسجل في الطابور…</div>';
  try{
- const d=await post({action:'create',text});
- if(!d||!d.ok||!d.id) throw new Error('الطابور رفض الطلب'+(d&&d.error?': '+d.error:''));
- if(useIns){
- const lanes={instinct:{s:'queued',t:'مستني Instinct',ask:ask||text,at:new Date().toISOString()}};
- const u=await post({action:'update',id:d.id,lanes:JSON.stringify(lanes)});
- if(!u||!u.ok) throw new Error('الطلب اتسجل ('+d.id+') بس تحويله لـInstinct فشل: '+(u&&u.error||'رد غير متوقع'));
- }
- await load(true);
- location.hash='#/req/'+encodeURIComponent(d.id);
+  const d=await post({action:'create',text});
+  if(!d||!d.ok||!d.id) throw new Error('الطابور رفض الطلب'+(d&&d.error?': '+d.error:''));
+  if(useIns){
+   const lanes={instinct:{s:'queued',t:'مستني Instinct',ask:ask||text,at:new Date().toISOString()}};
+   const u=await post({action:'update',id:d.id,lanes:JSON.stringify(lanes)});
+   if(!u||!u.ok) throw new Error('الطلب اتسجل ('+d.id+') بس تحويله لـInstinct فشل: '+(u&&u.error||'رد غير متوقع'));
+  }
+  await load(true);
+  location.hash='#/req/'+encodeURIComponent(d.id);
  }catch(err){
- msg.innerHTML=' '+esc(err.message)+' ';
+  msg.innerHTML='<div class="err">'+esc(err.message)+'</div>';
  }finally{S.busy=false;const b=$('#nr-go');if(b)b.disabled=false}
 }
 document.addEventListener('click',e=>{
@@ -367,5 +367,4 @@ window.addEventListener('hashchange',()=>{window.scrollTo(0,0);render();load(tru
 setInterval(()=>{if(!document.hidden&&route().v!=='new')load(true)},15000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load(true)});
 render();load();
- 
-
+</script></body></html>
