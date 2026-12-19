@@ -181,19 +181,25 @@ function render(){
  if(r.v==='new'){ if(!$('#nr-form')) renderNew(); return }
  const keep=document.activeElement&&document.activeElement.id==='q';
  if(r.v==='list') renderList(); else if(r.v==='lanes') renderLanes(); else renderReq(r.id);
- if(keep){const q=$('#q');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}}
 }
 function errBox(){return S.err?'<div class="err">تعذر الاتصال بالطابور: '+esc(S.err)+'</div>':''}
 function renderList(){
- const all=S.items;const f=S.filter,q=S.q.trim().toLowerCase();
- const cnt=k=>all.filter(i=>(i.status||'queued')===k).length;
- let rows=all.filter(i=>(f==='all'||(i.status||'queued')===f)&&(!q||((i.text||'')+' '+i.id+' '+(i.best||'')).toLowerCase().includes(q)));
- const chips=[['all','الكل',all.length],['queued','قيد الانتظار',cnt('queued')],['running','شغال',cnt('running')],['done','خلص',cnt('done')],['failed','فشل',cnt('failed')]];
- $('#app').innerHTML='<h1 class="page">سجل الطلبات</h1><p class="sub">كل طلب ليه معرّف، وتقدر تتابع حالته لحد ما النتيجة تظهر.</p>'+errBox()
- +'<div class="toolbar"><input type="search" id="q" placeholder="ابحث في نص الطلب أو المعرّف…" value="'+esc(S.q)+'"><a class="go" style="padding:11px 18px;border-radius:11px;background:linear-gradient(135deg,var(--teal),#2fbfb2);color:#04100e;font-weight:700" href="#/new">＋ طلب جديد</a></div>'
- +'<div class="chips">'+chips.map(([k,l,n])=>'<button class="chip'+(f===k?' on':'')+'" data-f="'+k+'">'+l+'<b>'+n+'</b></button>').join('')+'</div>'
- +'<div class="rlist" style="margin-top:14px">'+(!S.loaded?'<div class="empty">جارٍ التحميل…</div>':(rows.length?rows.map(rowHtml).join(''):'<div class="empty">'+(all.length?'مفيش طلبات بتطابق البحث أو الفلتر.':'مفيش طلبات لسه. ابدأ بأول طلب.')+'</div>'))+'</div>'
- +'<footer>'+(S.last?'آخر تحديث '+fmt(S.last)+' · بيتحدث تلقائي كل ١٥ ثانية':'')+'</footer>';
+ const all=S.items;
+ const chips=[['all','الكل',all.length],['queued','قيد الانتظار',all.filter(i=>(i.status||'queued')==='queued').length],['running','شغال',all.filter(i=>i.status==='running').length],['done','خلص',all.filter(i=>i.status==='done').length],['failed','فشل',all.filter(i=>i.status==='failed').length]];
+ if(!$('#rlist')){
+  $('#app').innerHTML='<h1 class="page">سجل الطلبات</h1><p class="sub">كل طلب ليه معرّف، وتقدر تتابع حالته لحد ما النتيجة تظهر.</p><div id="rerr">'+errBox()+'</div>'
+  +'<div class="toolbar"><input type="search" id="q" placeholder="ابحث في نص الطلب أو المعرّف…" value="'+esc(S.q)+'"><a class="go" style="padding:11px 18px;border-radius:11px;background:linear-gradient(135deg,var(--teal),#2fbfb2);color:#04100e;font-weight:700" href="#/new">＋ طلب جديد</a></div>'
+  +'<div class="chips" id="chips"></div><div class="rlist" id="rlist" style="margin-top:14px"></div><footer id="rfoot"></footer>';
+ } else { $('#rerr').innerHTML=errBox(); }
+ $('#chips').innerHTML=chips.map(([k,l,n])=>'<button class="chip'+(S.filter===k?' on':'')+'" data-f="'+k+'">'+l+'<b>'+n+'</b></button>').join('');
+ fillList();
+}
+function fillList(){
+ const all=S.items,f=S.filter,q=S.q.trim().toLowerCase();
+ const rows=all.filter(i=>(f==='all'||(i.status||'queued')===f)&&(!q||((i.text||'')+' '+i.id+' '+(i.best||'')).toLowerCase().includes(q)));
+ const el=$('#rlist'); if(!el) return;
+ el.innerHTML=!S.loaded?'<div class="empty">جارٍ التحميل…</div>':(rows.length?rows.map(rowHtml).join(''):'<div class="empty">'+(all.length?'مفيش طلبات بتطابق البحث أو الفلتر.':'مفيش طلبات لسه. ابدأ بأول طلب.')+'</div>');
+ $('#rfoot').innerHTML=S.last?'آخر تحديث '+fmt(S.last)+' · بيتحدث تلقائي كل ١٥ ثانية':'';
 }
 function rowHtml(it){
  const c=counts(it),st=it.status||'queued';
@@ -309,9 +315,9 @@ async function submitNew(e){
 }
 document.addEventListener('click',e=>{
  const c=e.target.closest('[data-copy]');if(c){copy(c.dataset.copy);return}
- const f=e.target.closest('[data-f]');if(f){S.filter=f.dataset.f;render();return}
+ const f=e.target.closest('[data-f]');if(f){S.filter=f.dataset.f;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.f===S.filter));fillList();return}
 });
-document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;render()}});
+document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;fillList()}});
 window.addEventListener('hashchange',()=>{window.scrollTo(0,0);render();load(true)});
 setInterval(()=>{if(!document.hidden&&route().v!=='new')load(true)},15000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load(true)});
