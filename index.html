@@ -274,6 +274,8 @@ const CATALOG={
   {k:'gemini',n:'Gemini',spec:'نص + تحليل صور',ex:'جلسة متصفح',st:'ok',proof:'req-efde0f1b-63d',note:'مسجّل دخول.'},
   {k:'chatgpt',n:'ChatGPT',spec:'نص',ex:'جلسة متصفح (config-c)',st:'ok',proof:'req-efde0f1b-63d',note:'config-h مش مسجّل، بنستخدم config-c.'},
   {k:'instinct',n:'Instinct',spec:'تنسيق وتوزيع الطلبات',ex:'جسر رسائل لـmain',st:'ok',proof:'',note:'أي طلب فيه خانة Instinct بيتبعت لـmain وردّه بيرجع في نفس الكارت.'},
+  {k:'wan1',n:'Wan 2.2 I2V (HF)',spec:'فيديو من صورة · ٥ ث · ١٦fps',ex:'متصفح HF مسجّل + فورم السبيس',st:'ok',note:'take ١ و٢: صفر قطع، ٨٣٢×٤٨٠. سبيس zerogpu-aoti/wan2-2-fp8da-aoti-faster. الـAPI المباشر بيرفض، لازم من الفورم جوه جلسة مسجّلة.'},
+  {k:'wan2',n:'Wan 2.2 Custom Lora (HF)',spec:'فيديو من صورة · حركة قوية',ex:'متصفح HF + فورم السبيس',st:'ok',note:'take ٣: أفضل حركة جسم لحد دلوقتي (وقوف، اشتباك، سحب سيف)، ٤.٨ ث، صفر قطع. سبيس Ridinthatjawn/Wan_2.2_I2V_14B_Custom_Lora.'},
   {k:'studio',n:'Studio (Kiln)',spec:'توليد موشن/فيديو',ex:'جسر API',st:'down',proof:'',note:'الجسر بيرد 401 this studio is private على كل المسارات. متوقف لحد ما يتفتح.'},
   {k:'manus',n:'Manus',spec:'وكيل عام',ex:'جلسة متصفح',st:'down',proof:'',note:'الحساب موقوف (مخالفة شروط استخدام) — استئناف ٣-٥ أيام عمل.'},
   {k:'opencode',n:'OpenCode',spec:'كود/تيرمنال',ex:'تطبيق محلي',st:'na',proof:'',note:'مفيش نسخة ويب ولا API — مش قابل للتوصيل بالبانل.'},
@@ -283,6 +285,7 @@ const CATALOG={
  providers:[
   {cap:'فيديو',p:'Flow / Veo',lane:'flow',st:'down',note:'رصيد ٢ كريدت · فيديو ٨ ث = ٢٤ · تجديد ١٧:٣٣ EET'},
   {cap:'فيديو',p:'Grok Imagine',lane:'grok',st:'ok',note:''},
+  {cap:'فيديو',p:'Wan 2.2 (HF)',lane:'wan1',st:'ok',note:'مجاني · من غير كريدتس · صفر قطع'},
   {cap:'فيديو',p:'Kiln Studio',lane:'studio',st:'down',note:'جسر مقفول'},
   {cap:'فيديو',p:'Manus Video',lane:'manus',st:'down',note:'حساب موقوف'},
   {cap:'نص',p:'Claude',lane:'claude',st:'ok',note:''},
@@ -294,7 +297,7 @@ const CATALOG={
   {cap:'صوت / موسيقى',p:'—',lane:'',st:'none',note:'مفيش مزود صوت متوصل'},
   {cap:'3D',p:'—',lane:'',st:'none',note:'مفيش مزود 3D متوصل'}
  ],
- chains:[['فيديو',['flow','grok','studio','manus']],['نص',['claude','gemini','chatgpt','grok']],['صورة',['gemini','grok','studio']],['بدائل مانوس',['chatgpt','claude','gemini','grok','hermes','antigravity']],['صوت',[]],['3D',[]]]
+ chains:[['فيديو',['wan1','wan2','flow','studio','manus']],['نص',['claude','gemini','chatgpt','grok']],['صورة',['gemini','grok','studio']],['بدائل مانوس',['chatgpt','claude','gemini','grok','hermes','antigravity']],['صوت',[]],['3D',[]]]
 };
 const STC={ok:['pass','متوصل'],down:['fail','واقف'],na:['none','مفيش سطح تشغيل'],unv:['wait','غير متحقق'],none:['none','مفيش مزود']};
 function renderLanes(){
