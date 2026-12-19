@@ -148,7 +148,7 @@ function parseLanes(it){try{return JSON.parse(it.lanes||'{}')||{}}catch(e){retur
 function laneState(x){
  if(!x) return {k:'none',t:'لسه ما اشتغلش',why:'اللاين ده لسه ما بدأش على الطلب ده.',kind:'wait'};
  const reason=clean(x.error||'');
- if(x.s==='failed') return {k:'fail',t:'فشل',why:reason||'فشل من غير سبب مسجّل.',kind:'fail'};
+ if(x.s==='failed') return {k:'fail',t:'فشل',why:reason||(clean(x.note||'')?'':'فشل من غير سبب مسجّل.'),kind:'fail'};
  if(x.s==='done'){
   if(x.review==='pass') return {k:'pass',t:'قبول',why:'',kind:'pass'};
   if(x.review==='fail') return {k:'fail',t:'مرفوض',why:reason||clean(x.note||'').slice(0,300)||'المراجعة رفضته.',kind:'fail'};
