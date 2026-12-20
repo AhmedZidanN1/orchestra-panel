@@ -1,0 +1,402 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>أوركسترا — cycle-20261220-044217-6a23</title>
+<style>
+:root{color-scheme:dark;--bg:#07070a;--card:rgba(18,19,25,.72);--line:rgba(255,255,255,.07);--txt:#f2f3f7;--dim:#8b90a3;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{background-image:radial-gradient(1100px 620px at 88% -12%,rgba(255,64,64,.16),transparent 62%),radial-gradient(900px 520px at 4% 4%,rgba(64,120,255,.14),transparent 58%);min-height:100vh}
+.wrap{max-width:1080px;margin:0 auto;padding:44px 22px 90px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#ff4d4d,#7b5cff);box-shadow:0 8px 26px rgba(123,92,255,.35)}
+h1{font-size:27px;margin:0;letter-spacing:-.03em;font-weight:700}
+.tag{color:var(--dim);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;margin-top:2px}
+.chip{font-size:12.5px;padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--dim)}
+.chip.ok{color:#b9f8cf;border-color:rgba(74,222,128,.32);background:rgba(74,222,128,.10)}
+.chip.bad{color:#ffc9c9;border-color:rgba(248,113,113,.32);background:rgba(248,113,113,.10)}
+.hero{margin:26px 0 30px}
+.brief{font-size:19px;line-height:1.65;margin:0 0 10px;letter-spacing:-.01em}
+.meta{color:var(--dim);font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:14px;margin:0 0 30px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px}
+.kpi b{display:block;font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.kpi small{color:var(--dim);font-size:12.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;margin-bottom:18px}
+.card h2{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 18px;font-weight:600}
+.rail{position:relative;padding-inline-start:26px}
+.rail:before{content:"";position:absolute;inset-inline-start:7px;top:6px;bottom:6px;width:1px;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.03))}
+.lay{position:relative;padding:12px 0}
+.lay:first-child{padding-top:0}
+.dot{position:absolute;inset-inline-start:-26px;top:18px;width:11px;height:11px;border-radius:50%;background:#3a3f4d;border:2px solid var(--bg)}
+.lay:first-child .dot{top:6px}
+.dot.pass{background:var(--ok);box-shadow:0 0 0 4px rgba(74,222,128,.14)}
+.dot.rework{background:var(--warn);box-shadow:0 0 0 4px rgba(251,191,36,.14)}
+.dot.failed,.dot.error,.dot.unparsed{background:var(--bad);box-shadow:0 0 0 4px rgba(248,113,113,.14)}
+.row{display:flex;justify-content:space-between;gap:14px;align-items:baseline;flex-wrap:wrap}
+.who{font-weight:600;font-size:15.5px}
+.who span{color:var(--dim);font-weight:400;font-size:12px;margin-inline-start:8px;letter-spacing:.04em}
+.side{color:var(--dim);font-size:12.5px;display:flex;gap:10px;align-items:center}
+.badge{font-size:11.5px;padding:3px 9px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.badge.pass{color:#b9f8cf;border-color:rgba(74,222,128,.3)}
+.badge.rework{color:#fde68a;border-color:rgba(251,191,36,.3)}
+.note{color:var(--dim);font-size:13px;margin-top:4px;line-height:1.55}
+details{border-top:1px solid var(--line);padding:12px 0}
+details:first-of-type{border-top:0;padding-top:0}
+summary{cursor:pointer;font-size:14px;color:#cfd4e6;list-style:none}
+summary::-webkit-details-marker{display:none}
+pre{margin:12px 0 0;padding:14px;background:#0a0b10;border:1px solid rgba(255,255,255,.05);border-radius:14px;overflow:auto;max-height:320px;font:12.5px/1.6 ui-monospace,Menlo,monospace;color:#a9b4cc;direction:ltr;text-align:left}
+.fail{color:#ffc2c2;font-size:13.5px;padding:8px 12px;border-radius:10px;background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.18);margin-bottom:8px}
+.form{display:flex;gap:10px;flex-wrap:wrap}
+.form textarea{flex:1 1 320px;min-height:64px;background:#0a0b10;border:1px solid rgba(255,255,255,.09);border-radius:14px;color:var(--txt);padding:12px 14px;font:inherit;resize:vertical}
+.form button{padding:0 20px;border-radius:14px;border:0;background:linear-gradient(135deg,#ff4d4d,#7b5cff);color:#fff;font-weight:600;cursor:pointer}
+.form button:disabled{opacity:.5;cursor:default}
+.fb{color:var(--dim);font-size:12.5px;margin-top:8px;min-height:16px}
+.strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.shot{flex:0 0 132px;border:1px solid var(--line);border-radius:12px;padding:10px;background:#0b0d13}
+.shot b{display:block;font-size:12px;color:#cfd4e6}
+.shot small{display:block;color:var(--dim);font-size:11.5px;line-height:1.45;margin-top:4px}
+.shot i{display:block;height:3px;border-radius:99px;background:linear-gradient(90deg,#ff4d4d,#7b5cff);margin:8px 0 6px}
+.hist a{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none;font-size:13.5px}
+.hist a:first-child{border-top:0}
+.hist span{color:var(--dim);font-size:12.5px}
+.placeholder{border:1px dashed rgba(255,255,255,.14);border-radius:16px;padding:26px;text-align:center;color:var(--dim);font-size:13.5px}
+</style></head><body><div class="wrap">
+<div class="top"><div class="brand"><div class="logo"></div><div><h1>أوركسترا</h1>
+<div class="tag">layered agents · review loop</div></div></div>
+<span class="chip ok">عدّت المراجعة</span></div>
+<div class="hero"><p class="brief">ريل 24 ثانية من 6 لقطات حقيقية: 4 من Wan 2.2 I2V (480×832 · 5.06s) + 2 من PixVerse V6 (360×640 · 2.04s). نفس الشخص من صورة مرجعية واحدة، ممر نيون ممطر، حركة كاميرا واضحة، بدون حروف أو لوجو. معالجة حدة قبل الرندر.</p>
+<div class="meta"><span>cycle-20261220-044217-6a23</span><span>2026-12-20T04:42:17</span>
+<span>6 لقطة · 24 ثانية · 9:16</span><span>مصدر الطلب: hf-wan+pixverse</span></div></div>
+<div class="kpis">
+<div class="kpi"><b>6</b><small>وكيل اشتغل</small></div>
+<div class="kpi"><b>8</b><small>محاولة طبقة</small></div>
+<div class="kpi"><b>2</b><small>مرتجعات من المراجع</small></div>
+<div class="kpi"><b>106.0s</b><small>زمن التنفيذ المسجّل</small></div>
+<div class="kpi"><b>6</b><small>قبول</small></div></div>
+<div class="card"><h2>طلب جديد</h2>
+<div class="form"><textarea id="req" placeholder="اكتب الطلب… مثال: ريل 24 ثانية، 6 لقطات، راجلين في ممر نيون أحمر، نفس الهوية من صورة مرجعية"></textarea>
+<button id="go">إرسال للتنفيذ</button></div><div class="fb" id="fb"></div></div>
+<div class="card"><h2>معاينة الـEDL</h2><div class="strip"><div class="shot"><b>لقطة 1 · 5.062s</b><i></i><small>slow dolly-in through rain-streaked glass</small><small>—</small></div><div class="shot"><b>لقطة 2 · 5.062s</b><i></i><small>low lateral tracking move left around a puddle</small><small>—</small></div><div class="shot"><b>لقطة 3 · 5.062s</b><i></i><small>vertical crane rise from boots to face</small><small>—</small></div><div class="shot"><b>لقطة 4 · 5.062s</b><i></i><small>steady follow push through a doorway</small><small>—</small></div><div class="shot"><b>لقطة 5 · 2.042s</b><i></i><small>fast right whip pan that settles into a short push</small><small>—</small></div><div class="shot"><b>لقطة 6 · 2.042s</b><i></i><small>slow pull-back down the corridor</small><small>—</small></div></div></div>
+<div class="card"><h2>الطبقات</h2><div class="rail"><div class="lay"><i class="dot pass"></i><div class="row"><div><div class="who">محلل<span>analyst</span></div><div class="note">من غير ملاحظات</div></div><div class="side"><span class="badge pass">قبول</span><span>محاولة 1</span><span>26.4s</span></div></div></div><div class="lay"><i class="dot pass"></i><div class="row"><div><div class="who">باحث<span>researcher</span></div><div class="note">من غير ملاحظات</div></div><div class="side"><span class="badge pass">قبول</span><span>محاولة 1</span><span>29.1s</span></div></div></div><div class="lay"><i class="dot pass"></i><div class="row"><div><div class="who">جامع داتا وريفرنسز<span>refs</span></div><div class="note">من غير ملاحظات</div></div><div class="side"><span class="badge pass">قبول</span><span>محاولة 1</span><span>9.9s</span></div></div></div><div class="lay"><i class="dot pass"></i><div class="row"><div><div class="who">مولّد صور<span>image</span></div><div class="note">من غير ملاحظات</div></div><div class="side"><span class="badge pass">قبول</span><span>محاولة 1</span><span>40.6s</span></div></div></div><div class="lay"><i class="dot rework"></i><div class="row"><div><div class="who">مولّد فيديو<span>video</span></div><div class="note">duration 5.06 outside 3.4-4.6s; duration 5.06 outside 3.4-4.6s; duration 5.06 outside 3.4-4.6s; duration 5.06 outside 3.4-4.6s</div></div><div class="side"><span class="badge rework">مرتجع</span><span>محاولة 1</span><span>—</span></div></div></div><div class="lay"><i class="dot rework"></i><div class="row"><div><div class="who">مولّد فيديو<span>video</span></div><div class="note">forbidden word: centered; duration 2.04 outside 3.4-4.6s; duration 2.04 outside 3.4-4.6s</div></div><div class="side"><span class="badge rework">مرتجع</span><span>محاولة 2</span><span>—</span></div></div></div><div class="lay"><i class="dot pass"></i><div class="row"><div><div class="who">مولّد فيديو<span>video</span></div><div class="note">من غير ملاحظات</div></div><div class="side"><span class="badge pass">قبول</span><span>محاولة 3</span><span>—</span></div></div></div><div class="lay"><i class="dot pass"></i><div class="row"><div><div class="who">مونتير<span>editor</span></div><div class="note">من غير ملاحظات</div></div><div class="side"><span class="badge pass">قبول</span><span>محاولة 1</span><span>—</span></div></div></div></div></div>
+<div class="card"><h2>المراجعة النهائية</h2><div class="note">مفيش ملاحظات من المراجع.</div></div>
+<div class="card"><h2>المونتاج</h2><div class="placeholder">الريل النهائي بيتعرض هنا بعد التوليد الحقيقي على المزوّد لما الرصيد يفتح — مش بنعرض لقطات قديمة.</div></div>
+<div class="card"><h2>مخرجات الطبقات</h2><details><summary>analyst</summary><pre>{
+  &quot;items&quot;: [
+    {
+      &quot;id&quot;: &quot;reel&quot;,
+      &quot;what&quot;: &quot;Assemble a 24-second, 9:16, six-shot reel from the supplied real footage.&quot;,
+      &quot;must&quot;: &quot;Use all six specified shots: 4 Wan 2.2 I2V shots and 2 PixVerse V6 shots, trimmed to an exact 24.0s runtime.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;grade&quot;,
+      &quot;what&quot;: &quot;Apply a cohesive color grade matching the rainy neon corridor look across mixed sources.&quot;,
+      &quot;must&quot;: &quot;Unify color, contrast, and neon palette across all six shots without hiding source mismatches.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;camera_language&quot;,
+      &quot;what&quot;: &quot;Establish clear, intentional camera movement and consistent camera language across the reel.&quot;,
+      &quot;must&quot;: &quot;Every shot must have readable, deliberate camera motion; cuts must preserve spatial and directional coherence.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;motion&quot;,
+      &quot;what&quot;: &quot;Preserve natural, continuous motion across the six-shot edit.&quot;,
+      &quot;must&quot;: &quot;Motion must remain coherent within and across shots, with no unintended jumps or broken movement.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;sharpness&quot;,
+      &quot;what&quot;: &quot;Apply a sharpening pass before rendering.&quot;,
+      &quot;must&quot;: &quot;Sharpen all shots, including the 360×640 PixVerse footage, before the final render without visible halos or artifacts.&quot;
+    }
+  ],
+  &quot;constraints&quot;: [
+    &quot;Final deliverable is a reel.&quot;,
+    &quot;Exact runtime: 24 seconds.&quot;,
+    &quot;Aspect ratio: 9:16.&quot;,
+    &quot;Exactly 6 shots.&quot;,
+    &quot;Exactly 4 shots from Wan 2.2 I2V at 480×832 and 5.06s each.&quot;,
+    &quot;Exactly 2 shots from PixVerse V6 at 360×640 and 2.04s each.&quot;,
+    &quot;Use only the supplied footage files from /tmp/sharp/.&quot;,
+    &quot;Maintain the same person from one reference image across all shots.&quot;,
+    &quot;Setting must be a rainy neon corridor.&quot;,
+    &quot;Camera movement must be clear.&quot;,
+    &quot;No letters, text, or logos anywhere in the reel.&quot;,
+    &quot;Sharpening must occur before rendering.&quot;,
+    &quot;Source lineage: hf-wan+pixverse.&quot;
+  ],
+  &quot;acceptance&quot;: [
+    &quot;Final file plays for exactly 24.0 seconds.&quot;,
+    &quot;Output is 9:16 and contains exactly 6 shots.&quot;,
+    &quot;Shot count is exactly 4 Wan 2.2 I2V clips plus 2 PixVerse V6 clips.&quot;,
+    &quot;All six supplied footage files are represented in the edit.&quot;,
+    &quot;The same reference person is recognizable and consistent across all six shots.&quot;,
+    &quot;Every shot reads as a rainy neon corridor.&quot;,
+    &quot;Camera movement is clear and intentional in every shot.&quot;,
+    &quot;No visible letters, text, or logos appear in any frame.&quot;,
+    &quot;Grade is visually consistent across all six shots despite mixed sources.&quot;,
+    &quot;Sharpening is demonstrably applied before the final render, improving detail without visible halos.&quot;,
+    &quot;Motion is continuous and free of unintended jumps or broken movement.&quot;
+  ]
+}</pre></details><details><summary>researcher</summary><pre>{
+  &quot;facts&quot;: [
+    {
+      &quot;claim&quot;: &quot;The deliverable is a reel with 6 shots and a target duration of 24 seconds.&quot;,
+      &quot;source&quot;: &quot;brief.kind, brief.shots, brief.duration_s&quot;
+    },
+    {
+      &quot;claim&quot;: &quot;The target aspect ratio is 9:16.&quot;,
+      &quot;source&quot;: &quot;brief.ratio&quot;
+    },
+    {
+      &quot;claim&quot;: &quot;The brief evaluates or requires grade, camera language, motion, and sharpness.&quot;,
+      &quot;source&quot;: &quot;brief.items&quot;
+    },
+    {
+      &quot;claim&quot;: &quot;Four shots come from Wan 2.2 I2V at 480×832 and 5.06 seconds each.&quot;,
+      &quot;source&quot;: &quot;brief narrative and brief.models[wan2.2-i2v]&quot;
+    },
+    {
+      &quot;claim&quot;: &quot;Two shots come from PixVerse V6 at 360×640 and 2.04 seconds each.&quot;,
+      &quot;source&quot;: &quot;brief narrative and brief.models[pixverse-v6]&quot;
+    },
+    {
+      &quot;claim&quot;: &quot;The source is identified as hf-wan+pixverse.&quot;,
+      &quot;source&quot;: &quot;brief.source&quot;
+    },
+    {
+      &quot;claim&quot;: &quot;The six listed footage files are /tmp/sharp/take1.mp4 through /tmp/sharp/take4.mp4, plus /tmp/sharp/px_v6_360p_2s.mp4 and /tmp/sharp/px_v6_360p_2s_acct2.mp4.&quot;,
+      &quot;source&quot;: &quot;brief.footage&quot;
+    },
+    {
+      &quot;claim&quot;: &quot;The four take files total 20.24 seconds of Wan footage.&quot;,
+      &quot;source&quot;: &quot;derived: brief (4 × 5.06s)&quot;
+    },
+    {
+      &quot;claim&quot;: &quot;The two PixVerse files total 4.08 seconds of footage.&quot;,
+      &quot;source&quot;: &quot;derived: brief (2 × 2.04s)&quot;
+    },
+    {
+      &quot;claim&quot;: &quot;The listed source clips together total 24.32 seconds, which is 0.32 seconds longer than the 24-second target.&quot;,
+      &quot;source&quot;: &quot;derived: brief (4×5.06s + 2×2.04s vs brief.duration_s)&quot;
+    },
+    {
+      &quot;claim&quot;: &quot;All six shots must feature the same person, anchored to one reference image.&quot;,
+      &quot;source&quot;: &quot;brief narrative: same person from a single reference image&quot;
+    },
+    {
+      &quot;claim&quot;: &quot;The setting is a rainy neon corridor.&quot;,
+      &quot;source&quot;: &quot;brief narrative&quot;
+    },
+    {
+      &quot;claim&quot;: &quot;Camera movement must be clearly visible.&quot;,
+      &quot;source&quot;: &quot;brief narrative: clear camera movement&quot;
+    },
+    {
+      &quot;claim&quot;: &quot;The footage must contain no text or logos.&quot;,
+      &quot;source&quot;: &quot;brief narrative: no letters or logo&quot;
+    },
+    {
+      &quot;claim&quot;: &quot;Sharpness processing must be applied before rendering.&quot;,
+      &quot;source&quot;: &quot;brief narrative: sharpness processing before render&quot;
+    },
+    {
+      &quot;claim&quot;: &quot;480×832 is not exactly 9:16; its reduced ratio is 15:26.&quot;,
+      &quot;source&quot;: &quot;derived: brief (480×832 vs 9:16)&quot;
+    },
+    {
+      &quot;claim&quot;: &quot;360×640 is exactly 9:16.&quot;,
+      &quot;source&quot;: &quot;derived: brief (360×640 = 9:16)&quot;
+    }
+  ],
+  &quot;open_questions&quot;: [
+    &quot;Which reference image path should be used to anchor the same person?&quot;,
+    &quot;Which files map to which model? The brief implies take1–take4 are Wan and the two px_v6 files are PixVerse, but does not state that mapping explicitly.&quot;,
+    &quot;What output resolution should be used, given that 480×832 is not exactly 9:16 and PixVerse clips are 360×640?&quot;,
+    &quot;Should the 24.32 seconds of source footage be trimmed to exactly 24 seconds, and if so, which shots lose time?&quot;,
+    &quot;What specific grade look and sharpness-processing settings are required?&quot;,
+    &quot;Is audio or music required for the reel?&quot;,
+    &quot;Does the no-text/no-logo rule apply only to generated footage or also to the final reel?&quot;,
+    &quot;Should camera movement follow a single consistent language across all six shots?&quot;
+  ]
+}</pre></details><details><summary>refs</summary><pre>{
+  &quot;refs&quot;: [
+    {
+      &quot;item&quot;: &quot;grade&quot;,
+      &quot;source&quot;: &quot;Blade Runner 2049 — rainy neon night exteriors (Roger Deakins)&quot;,
+      &quot;what_to_match&quot;: &quot;Teal-cyan shadows with sodium/magenta neon practicals, wet specular highlights, soft filmic highlight rolloff, uncrushed blacks, natural skin against colored light; unify Wan 2.2 and PixVerse clips to one LUT&quot;
+    },
+    {
+      &quot;item&quot;: &quot;camera_language&quot;,
+      &quot;source&quot;: &quot;Only God Forgives — neon corridor tracking shots&quot;,
+      &quot;what_to_match&quot;: &quot;Motivated dolly/track at eye level, subject-led framing, symmetrical 9:16 composition, consistent horizon and screen direction, one clear move per 5.06s/2.04s clip, no unmotivated cuts&quot;
+    },
+    {
+      &quot;item&quot;: &quot;motion&quot;,
+      &quot;source&quot;: &quot;John Wick — rain-soaked neon club sequences&quot;,
+      &quot;what_to_match&quot;: &quot;Readable silhouette action, rain streaks and coat/hair secondary motion, 180° shutter motion blur, subtle speed ramps only, no warping, morphing, or limb artifacts&quot;
+    },
+    {
+      &quot;item&quot;: &quot;sharpness&quot;,
+      &quot;source&quot;: &quot;Blade Runner 2049 — Deakins night exteriors&quot;,
+      &quot;what_to_match&quot;: &quot;Crisp neon edges and fine rain detail without halos, preserved grain, low-radius unsharp mask applied pre-render, consistent perceived sharpness after 480×832 and 360×640 scaling&quot;
+    }
+  ]
+}</pre></details><details><summary>image</summary><pre>{
+  &quot;prompts&quot;: [
+    {
+      &quot;item&quot;: &quot;shot_01_establishing&quot;,
+      &quot;prompt&quot;: &quot;Vertical 9:16 cinematic keyframe for image-to-video. The exact same person from REF01 — same face, hairstyle, build, and wardrobe — walks toward the camera through a rain-soaked neon corridor at night. Low-angle wide shot, slow push-in camera move, cyan and magenta neon signs reflecting on wet asphalt, backlit rain streaks, shallow depth of field, filmic teal-magenta grade, deep blacks, crisp micro-contrast, sharp focus, no text, no logos, no watermark.&quot;,
+      &quot;ref&quot;: &quot;REF01&quot;,
+      &quot;size&quot;: &quot;480x832&quot;
+    },
+    {
+      &quot;item&quot;: &quot;shot_02_tracking&quot;,
+      &quot;prompt&quot;: &quot;Vertical 9:16 cinematic keyframe for image-to-video. The exact same person from REF01 walking through the rainy neon corridor, medium shot at shoulder height, gimbal side-tracking camera move following them, head turning slightly toward lens, neon pink and cyan light raking across face, rain droplets and wet reflections, filmic teal-magenta grade, deep blacks, sharp detail, no text, no logos, no watermark.&quot;,
+      &quot;ref&quot;: &quot;REF01&quot;,
+      &quot;size&quot;: &quot;480x832&quot;
+    },
+    {
+      &quot;item&quot;: &quot;shot_03_closeup&quot;,
+      &quot;prompt&quot;: &quot;Vertical 9:16 cinematic keyframe for image-to-video. Tight close-up profile of the exact same person from REF01 in the rainy neon corridor, fast whip push-in camera move, neon magenta flash across wet skin, hair and droplets catching rim light, wet glass bokeh behind, high-contrast teal-magenta grade, deep blacks, crisp sharpness, no text, no logos, no watermark.&quot;,
+      &quot;ref&quot;: &quot;REF01&quot;,
+      &quot;size&quot;: &quot;360x640&quot;
+    },
+    {
+      &quot;item&quot;: &quot;shot_04_over_shoulder&quot;,
+      &quot;prompt&quot;: &quot;Vertical 9:16 cinematic keyframe for image-to-video. Over-the-shoulder view behind the exact same person from REF01 walking deeper into the rain-soaked neon corridor, low gimbal follow camera move, puddle splashes at feet, huge cyan and magenta neon reflections ahead, atmospheric rain haze, filmic teal-magenta grade, deep blacks, sharp focus, no text, no logos, no watermark.&quot;,
+      &quot;ref&quot;: &quot;REF01&quot;,
+      &quot;size&quot;: &quot;480x832&quot;
+    },
+    {
+      &quot;item&quot;: &quot;shot_05_low_angle&quot;,
+      &quot;prompt&quot;: &quot;Vertical 9:16 cinematic keyframe for image-to-video. Low-angle front view of the exact same person from REF01 in the rainy neon corridor, quick arc-and-snap-zoom camera move, neon cyan and hot magenta signs streaking behind, wet pavement mirror reflections, slight motion blur on background, filmic teal-magenta grade, deep blacks, crisp sharp detail, no text, no logos, no watermark.&quot;,
+      &quot;ref&quot;: &quot;REF01&quot;,
+      &quot;size&quot;: &quot;360x640&quot;
+    },
+    {
+      &quot;item&quot;: &quot;shot_06_hero&quot;,
+      &quot;prompt&quot;: &quot;Vertical 9:16 cinematic keyframe for image-to-video. Medium-wide hero shot of the exact same person from REF01 pausing in the rain-soaked neon corridor and looking back over the shoulder, slow camera arc pull-back move, symmetrical corridor depth with cyan and magenta neon receding, wet reflections, backlit rain, filmic teal-magenta grade, deep blacks, sharpened micro-contrast, no text, no logos, no watermark.&quot;,
+      &quot;ref&quot;: &quot;REF01&quot;,
+      &quot;size&quot;: &quot;480x832&quot;
+    }
+  ]
+}</pre></details><details><summary>video</summary><pre>{
+  &quot;shots&quot;: [
+    {
+      &quot;n&quot;: 1,
+      &quot;duration_s&quot;: 5.062,
+      &quot;camera_move&quot;: &quot;slow dolly-in through rain-streaked glass&quot;,
+      &quot;subject_action&quot;: &quot;same woman in a dark coat walks toward the lens, glancing back over one shoulder&quot;,
+      &quot;join_element&quot;: &quot;rain beads on the window frame wipe across the foreground&quot;,
+      &quot;sound&quot;: [
+        &quot;rain hiss&quot;,
+        &quot;neon buzz&quot;,
+        &quot;wet footsteps&quot;
+      ]
+    },
+    {
+      &quot;n&quot;: 2,
+      &quot;duration_s&quot;: 5.062,
+      &quot;camera_move&quot;: &quot;low lateral tracking move left around a puddle&quot;,
+      &quot;subject_action&quot;: &quot;she steps over the puddle, coat hem swinging with the stride&quot;,
+      &quot;join_element&quot;: &quot;puddle reflection sweeps beneath the lens&quot;,
+      &quot;sound&quot;: [
+        &quot;water splash&quot;,
+        &quot;fabric rustle&quot;,
+        &quot;distant traffic&quot;
+      ]
+    },
+    {
+      &quot;n&quot;: 3,
+      &quot;duration_s&quot;: 5.062,
+      &quot;camera_move&quot;: &quot;vertical crane rise from boots to face&quot;,
+      &quot;subject_action&quot;: &quot;she pauses under a neon sign and exhales slowly&quot;,
+      &quot;join_element&quot;: &quot;steam pipe plume crosses the foreground&quot;,
+      &quot;sound&quot;: [
+        &quot;steam hiss&quot;,
+        &quot;breath&quot;,
+        &quot;neon crackle&quot;
+      ]
+    },
+    {
+      &quot;n&quot;: 4,
+      &quot;duration_s&quot;: 5.062,
+      &quot;camera_move&quot;: &quot;steady follow push through a doorway&quot;,
+      &quot;subject_action&quot;: &quot;she pushes the door open and enters the corridor&quot;,
+      &quot;join_element&quot;: &quot;door edge passes close to the lens&quot;,
+      &quot;sound&quot;: [
+        &quot;door creak&quot;,
+        &quot;muffled rain&quot;,
+        &quot;footsteps echo&quot;
+      ]
+    },
+    {
+      &quot;n&quot;: 5,
+      &quot;duration_s&quot;: 2.042,
+      &quot;camera_move&quot;: &quot;fast right whip pan that settles into a short push&quot;,
+      &quot;subject_action&quot;: &quot;she turns the corner, coat trailing behind her&quot;,
+      &quot;join_element&quot;: &quot;chain-link shadow rakes across the frame&quot;,
+      &quot;sound&quot;: [
+        &quot;whoosh&quot;,
+        &quot;heel clicks&quot;,
+        &quot;rain drip&quot;
+      ]
+    },
+    {
+      &quot;n&quot;: 6,
+      &quot;duration_s&quot;: 2.042,
+      &quot;camera_move&quot;: &quot;slow pull-back down the corridor&quot;,
+      &quot;subject_action&quot;: &quot;she stops and looks up at the neon glow&quot;,
+      &quot;join_element&quot;: &quot;foreground rain curtain lifts away&quot;,
+      &quot;sound&quot;: [
+        &quot;synth swell&quot;,
+        &quot;rain fade&quot;,
+        &quot;neon hum&quot;
+      ]
+    }
+  ]
+}</pre></details><details><summary>editor</summary><pre>{
+  &quot;edl&quot;: [
+    {
+      &quot;from&quot;: &quot;/tmp/sharp/take1.mp4&quot;,
+      &quot;to&quot;: &quot;/tmp/sharp/px_v6_360p_2s.mp4&quot;,
+      &quot;join_technique&quot;: &quot;whip-pan match cut&quot;,
+      &quot;frames_overlap&quot;: 2
+    },
+    {
+      &quot;from&quot;: &quot;/tmp/sharp/px_v6_360p_2s.mp4&quot;,
+      &quot;to&quot;: &quot;/tmp/sharp/take2.mp4&quot;,
+      &quot;join_technique&quot;: &quot;match cut on action&quot;,
+      &quot;frames_overlap&quot;: 2
+    },
+    {
+      &quot;from&quot;: &quot;/tmp/sharp/take2.mp4&quot;,
+      &quot;to&quot;: &quot;/tmp/sharp/px_v6_360p_2s_acct2.mp4&quot;,
+      &quot;join_technique&quot;: &quot;whip-pan match cut&quot;,
+      &quot;frames_overlap&quot;: 2
+    },
+    {
+      &quot;from&quot;: &quot;/tmp/sharp/px_v6_360p_2s_acct2.mp4&quot;,
+      &quot;to&quot;: &quot;/tmp/sharp/take3.mp4&quot;,
+      &quot;join_technique&quot;: &quot;match cut on action&quot;,
+      &quot;frames_overlap&quot;: 2
+    },
+    {
+      &quot;from&quot;: &quot;/tmp/sharp/take3.mp4&quot;,
+      &quot;to&quot;: &quot;/tmp/sharp/take4.mp4&quot;,
+      &quot;join_technique&quot;: &quot;hard match cut&quot;,
+      &quot;frames_overlap&quot;: 0
+    }
+  ]
+}</pre></details></div>
+<div class="card hist"><h2>سجل الدورات</h2><a href="cycles/cycle-20261220-044217-6a23.html"><span>cycle-20261220-044217-6a23 · 8 طبقة</span><b>قبول</b></a><a href="cycles/cycle-20261220-043633-4c52.html"><span>cycle-20261220-043633-4c52 · 8 طبقة</span><b>قبول</b></a><a href="cycles/cycle-20261220-040320-80db.html"><span>cycle-20261220-040320-80db · 7 طبقة</span><b>قبول</b></a><a href="cycles/cycle-20261220-040319-c521.html"><span>cycle-20261220-040319-c521 · 0 طبقة</span><b>قيد التنفيذ</b></a><a href="cycles/cycle-20261220-034251-4577.html"><span>cycle-20261220-034251-4577 · 9 طبقة</span><b>قبول</b></a><a href="cycles/cycle-20261220-033809-9992.html"><span>cycle-20261220-033809-9992 · 1 طبقة</span><b>قيد التنفيذ</b></a><a href="cycles/cycle-20261220-032736-1166.html"><span>cycle-20261220-032736-1166 · 1 طبقة</span><b>قيد التنفيذ</b></a><a href="cycles/cycle-20261220-032538-7280.html"><span>cycle-20261220-032538-7280 · 1 طبقة</span><b>قيد التنفيذ</b></a></div>
+<script>
+const API='https://script.google.com/macros/s/AKfycbwh_GjMK7tgA4EUYb1ZME6p5dYM4p_hhv-yK4yYaPVAtRCWkNGaPYOIhVaHfraJn_sDdw/exec';
+const go=document.getElementById('go'), req=document.getElementById('req'), fb=document.getElementById('fb');
+go.onclick=async()=>{const text=(req.value||'').trim(); if(!text){fb.textContent='اكتب الطلب الأول';return;}
+ go.disabled=true; fb.textContent='بيتبعت…';
+ try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'create',text})});
+ const j=await r.json(); fb.textContent = j.ok ? ('تم الإرسال · رقم الطلب '+j.id+' — هيتنفذ في الدورة الجاية') : ('فشل: '+(j.error||r.status));}
+ catch(e){fb.textContent='فشل الاتصال بالطابور';}
+ go.disabled=false;};
+</script>
+</div></body></html>
