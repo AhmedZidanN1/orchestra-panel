@@ -1,0 +1,140 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>أوركسترا — cycle-20261220-032538-7280</title>
+<style>
+:root{color-scheme:dark;--bg:#07070a;--card:rgba(18,19,25,.72);--line:rgba(255,255,255,.07);--txt:#f2f3f7;--dim:#8b90a3;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{background-image:radial-gradient(1100px 620px at 88% -12%,rgba(255,64,64,.16),transparent 62%),radial-gradient(900px 520px at 4% 4%,rgba(64,120,255,.14),transparent 58%);min-height:100vh}
+.wrap{max-width:1080px;margin:0 auto;padding:44px 22px 90px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#ff4d4d,#7b5cff);box-shadow:0 8px 26px rgba(123,92,255,.35)}
+h1{font-size:27px;margin:0;letter-spacing:-.03em;font-weight:700}
+.tag{color:var(--dim);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;margin-top:2px}
+.chip{font-size:12.5px;padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--dim)}
+.chip.ok{color:#b9f8cf;border-color:rgba(74,222,128,.32);background:rgba(74,222,128,.10)}
+.chip.bad{color:#ffc9c9;border-color:rgba(248,113,113,.32);background:rgba(248,113,113,.10)}
+.hero{margin:26px 0 30px}
+.brief{font-size:19px;line-height:1.65;margin:0 0 10px;letter-spacing:-.01em}
+.meta{color:var(--dim);font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:14px;margin:0 0 30px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px}
+.kpi b{display:block;font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.kpi small{color:var(--dim);font-size:12.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;margin-bottom:18px}
+.card h2{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 18px;font-weight:600}
+.rail{position:relative;padding-inline-start:26px}
+.rail:before{content:"";position:absolute;inset-inline-start:7px;top:6px;bottom:6px;width:1px;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.03))}
+.lay{position:relative;padding:12px 0}
+.lay:first-child{padding-top:0}
+.dot{position:absolute;inset-inline-start:-26px;top:18px;width:11px;height:11px;border-radius:50%;background:#3a3f4d;border:2px solid var(--bg)}
+.lay:first-child .dot{top:6px}
+.dot.pass{background:var(--ok);box-shadow:0 0 0 4px rgba(74,222,128,.14)}
+.dot.rework{background:var(--warn);box-shadow:0 0 0 4px rgba(251,191,36,.14)}
+.dot.failed,.dot.error,.dot.unparsed{background:var(--bad);box-shadow:0 0 0 4px rgba(248,113,113,.14)}
+.row{display:flex;justify-content:space-between;gap:14px;align-items:baseline;flex-wrap:wrap}
+.who{font-weight:600;font-size:15.5px}
+.who span{color:var(--dim);font-weight:400;font-size:12px;margin-inline-start:8px;letter-spacing:.04em}
+.side{color:var(--dim);font-size:12.5px;display:flex;gap:10px;align-items:center}
+.badge{font-size:11.5px;padding:3px 9px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.badge.pass{color:#b9f8cf;border-color:rgba(74,222,128,.3)}
+.badge.rework{color:#fde68a;border-color:rgba(251,191,36,.3)}
+.note{color:var(--dim);font-size:13px;margin-top:4px;line-height:1.55}
+details{border-top:1px solid var(--line);padding:12px 0}
+details:first-of-type{border-top:0;padding-top:0}
+summary{cursor:pointer;font-size:14px;color:#cfd4e6;list-style:none}
+summary::-webkit-details-marker{display:none}
+pre{margin:12px 0 0;padding:14px;background:#0a0b10;border:1px solid rgba(255,255,255,.05);border-radius:14px;overflow:auto;max-height:320px;font:12.5px/1.6 ui-monospace,Menlo,monospace;color:#a9b4cc;direction:ltr;text-align:left}
+.fail{color:#ffc2c2;font-size:13.5px;padding:8px 12px;border-radius:10px;background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.18);margin-bottom:8px}
+.form{display:flex;gap:10px;flex-wrap:wrap}
+.form textarea{flex:1 1 320px;min-height:64px;background:#0a0b10;border:1px solid rgba(255,255,255,.09);border-radius:14px;color:var(--txt);padding:12px 14px;font:inherit;resize:vertical}
+.form button{padding:0 20px;border-radius:14px;border:0;background:linear-gradient(135deg,#ff4d4d,#7b5cff);color:#fff;font-weight:600;cursor:pointer}
+.form button:disabled{opacity:.5;cursor:default}
+.fb{color:var(--dim);font-size:12.5px;margin-top:8px;min-height:16px}
+.strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.shot{flex:0 0 132px;border:1px solid var(--line);border-radius:12px;padding:10px;background:#0b0d13}
+.shot b{display:block;font-size:12px;color:#cfd4e6}
+.shot small{display:block;color:var(--dim);font-size:11.5px;line-height:1.45;margin-top:4px}
+.shot i{display:block;height:3px;border-radius:99px;background:linear-gradient(90deg,#ff4d4d,#7b5cff);margin:8px 0 6px}
+.hist a{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none;font-size:13.5px}
+.hist a:first-child{border-top:0}
+.hist span{color:var(--dim);font-size:12.5px}
+.placeholder{border:1px dashed rgba(255,255,255,.14);border-radius:16px;padding:26px;text-align:center;color:var(--dim);font-size:13.5px}
+</style></head><body><div class="wrap">
+<div class="top"><div class="brand"><div class="logo"></div><div><h1>أوركسترا</h1>
+<div class="tag">layered agents · review loop</div></div></div>
+<span class="chip bad">محتاجة تصحيح</span></div>
+<div class="hero"><p class="brief">ريل 24 ثانية: راجلين في ممر نيون أحمر، نفس الهوية من صورة مرجعية واحدة، 6 لقطات متصلة، كاميرا سينمائية، بدون حروف على الشاشة.</p>
+<div class="meta"><span>cycle-20261220-032538-7280</span><span>2026-12-20T03:25:38</span>
+<span>6 لقطة · 24 ثانية · 9:16</span><span>مصدر الطلب: panel-queue</span></div></div>
+<div class="kpis">
+<div class="kpi"><b>1</b><small>وكيل اشتغل</small></div>
+<div class="kpi"><b>1</b><small>محاولة طبقة</small></div>
+<div class="kpi"><b>0</b><small>مرتجعات من المراجع</small></div>
+<div class="kpi"><b>6.2s</b><small>زمن التنفيذ المسجّل</small></div>
+<div class="kpi"><b>1</b><small>قبول</small></div></div>
+<div class="card"><h2>طلب جديد</h2>
+<div class="form"><textarea id="req" placeholder="اكتب الطلب… مثال: ريل 24 ثانية، 6 لقطات، راجلين في ممر نيون أحمر، نفس الهوية من صورة مرجعية"></textarea>
+<button id="go">إرسال للتنفيذ</button></div><div class="fb" id="fb"></div></div>
+<div class="card"><h2>معاينة الـEDL</h2><div class="strip"><div class="note">مفيش لقطات بعد.</div></div></div>
+<div class="card"><h2>الطبقات</h2><div class="rail"><div class="lay"><i class="dot pass"></i><div class="row"><div><div class="who">محلل<span>analyst</span></div><div class="note">من غير ملاحظات</div></div><div class="side"><span class="badge pass">قبول</span><span>محاولة 1</span><span>6.2s</span></div></div></div></div></div>
+<div class="card"><h2>المراجعة النهائية</h2><div class="note">مفيش ملاحظات من المراجع.</div></div>
+<div class="card"><h2>المونتاج</h2><div class="placeholder">الريل النهائي بيتعرض هنا بعد التوليد الحقيقي على المزوّد لما الرصيد يفتح — مش بنعرض لقطات قديمة.</div></div>
+<div class="card"><h2>مخرجات الطبقات</h2><details><summary>analyst</summary><pre>{
+  &quot;items&quot;: [
+    {
+      &quot;id&quot;: &quot;identity_ref&quot;,
+      &quot;what&quot;: &quot;Single reference image establishing the two men&#x27;s shared identity, used as the identity anchor for every shot.&quot;,
+      &quot;must&quot;: &quot;Both characters match the one reference identity consistently across all 6 shots.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;grade&quot;,
+      &quot;what&quot;: &quot;Cinematic color grade built around red neon corridor lighting.&quot;,
+      &quot;must&quot;: &quot;Red neon palette applied consistently across all 6 shots.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;camera_language&quot;,
+      &quot;what&quot;: &quot;Cinematic camera language stitching the 6 shots into one continuous 24s sequence.&quot;,
+      &quot;must&quot;: &quot;Cinematic framing/movement, 6 shots read as connected/continuous.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;sound_design&quot;,
+      &quot;what&quot;: &quot;Sound design accompanying the 24s reel.&quot;,
+      &quot;must&quot;: &quot;Sound spans full 24s and matches the neon corridor mood.&quot;
+    }
+  ],
+  &quot;constraints&quot;: [
+    &quot;duration_s = 24&quot;,
+    &quot;shots = 6, continuous/connected&quot;,
+    &quot;ratio = 9:16 (vertical)&quot;,
+    &quot;exactly two men (راجلين) in a red neon corridor&quot;,
+    &quot;same identity derived from a single reference image&quot;,
+    &quot;cinematic camera language&quot;,
+    &quot;no on-screen text/letters (بدون حروف على الشاشة)&quot;,
+    &quot;model = gemini&quot;,
+    &quot;kind = reel&quot;
+  ],
+  &quot;acceptance&quot;: [
+    &quot;Final reel is 24 seconds long (within minor tolerance).&quot;,
+    &quot;Exactly 6 shots, visually continuous as a single sequence.&quot;,
+    &quot;Both characters&#x27; identity matches the single reference image in every shot.&quot;,
+    &quot;Setting is a red neon corridor with consistent red neon grade across all shots.&quot;,
+    &quot;Camera work is cinematic throughout.&quot;,
+    &quot;No text or lettering appears anywhere on screen.&quot;,
+    &quot;Output is 9:16 vertical.&quot;,
+    &quot;Sound design present and aligned to the 24s runtime.&quot;,
+    &quot;All four deliverables (identity_ref, grade, camera_language, sound_design) are present.&quot;
+  ]
+}</pre></details></div>
+<div class="card hist"><h2>سجل الدورات</h2><a href="cycles/cycle-20261220-034251-4577.html"><span>cycle-20261220-034251-4577 · 9 طبقة</span><b>قبول</b></a><a href="cycles/cycle-20261220-033809-9992.html"><span>cycle-20261220-033809-9992 · 1 طبقة</span><b>قيد التنفيذ</b></a><a href="cycles/cycle-20261220-032736-1166.html"><span>cycle-20261220-032736-1166 · 1 طبقة</span><b>قيد التنفيذ</b></a><a href="cycles/cycle-20261220-032538-7280.html"><span>cycle-20261220-032538-7280 · 1 طبقة</span><b>قيد التنفيذ</b></a><a href="cycles/cycle-20261220-031924-5c6a.html"><span>cycle-20261220-031924-5c6a · 7 طبقة</span><b>قبول</b></a></div>
+<script>
+const API='https://script.google.com/macros/s/AKfycbwh_GjMK7tgA4EUYb1ZME6p5dYM4p_hhv-yK4yYaPVAtRCWkNGaPYOIhVaHfraJn_sDdw/exec';
+const go=document.getElementById('go'), req=document.getElementById('req'), fb=document.getElementById('fb');
+go.onclick=async()=>{const text=(req.value||'').trim(); if(!text){fb.textContent='اكتب الطلب الأول';return;}
+ go.disabled=true; fb.textContent='بيتبعت…';
+ try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'create',text})});
+ const j=await r.json(); fb.textContent = j.ok ? ('تم الإرسال · رقم الطلب '+j.id+' — هيتنفذ في الدورة الجاية') : ('فشل: '+(j.error||r.status));}
+ catch(e){fb.textContent='فشل الاتصال بالطابور';}
+ go.disabled=false;};
+</script>
+</div></body></html>
